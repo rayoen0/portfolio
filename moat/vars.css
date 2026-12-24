@@ -1,0 +1,3 @@
+/* Moat's palette, from the app (Shared/Palette.swift: Ice lake by day, North Sea by night) */
+:root{color-scheme:light dark;--g:#F4FAFC;--mist:#DDEFF5;--water:#1C9CC4;--deep:#0B4A60;--i:#0B3442;--m:#4D717E;--acc:#C33226;--onw:#04232E;--ond:#F4FAFC}
+@media (prefers-color-scheme:dark){:root{--g:#0D161D;--mist:#1A2A36;--water:#5E9BC4;--deep:#24668F;--i:#E2EDF4;--m:#7F97A8;--acc:#F07F52;--onw:#0D161D;--ond:#E2EDF4}}

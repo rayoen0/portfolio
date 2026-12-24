@@ -1,64 +1,110 @@
-/* Moat page copy (9 Nov 2026). Loads after copy.js. Every word on moat.html lives here.
-   Block names, reasons, counts and times on the phones are invented demo data. */
+/* Moat page copy (24 Dec 2026). Every word on moat.html lives here, the phone's included.
+   Names, messages, counts, the block and the time on the phone are invented demo data (listed in products/moat/DESIGN.md). */
 window.COPY = window.COPY || {};
 Object.assign(window.COPY, {
   moat: {
     title: "Moat",
-    description: "Moat: an iPhone app that closes the apps you lose time to, and makes getting back in cost a small effort you chose.",
-    back: "Back to Rayane's bench",
-    nav: { guard: "Guard", urge: "The urge", cross: "Cross", insights: "Insights" },
-    tagline: "Don't fight the urge. Moat it.",
-    facts: {
-      whatLabel: "What", what: "An iPhone app that closes the apps you lose time to.",
-      whoLabel: "For", who: "Anyone who opens a feed on reflex and wants the phone to hold the line at work and at night.",
-      howLabel: "How", how: "You pick the apps and when they close; getting back in costs a small effort you chose in advance."
-    },
-    heroAria: "Moat's Today screen: a moat of water around a keep counts down a 25-minute block while app icons are thrown at it and splash into the water",
+    skip: "Go to the phone",
+    name: "Moat",
 
-    /* the phones: words as they appear in the app */
-    ui: {
-      time: "09:41",
-      block: "Deep work",
-      reason: "You set this time aside for work that matters.",
-      count: "25m",
-      tabs: { today: "Today", lite: "Lite", insights: "Insights", settings: "Settings" },
-      editor: { blockList: "Block list", block: "Block", only: "Only", when: "When", unblock: "To unblock",
-        when3: ["Schedule", "Place", "Limit"],
-        challenges: ["Hold", "Wait", "Type", "Sums", "Breathe", "Passcode", "Tag", "Strict"] },
-      shield: { close: "Close", lite: "Open lite", unblock: "Unblock…" },
-      challenge: { stay: "Stay focused", hold: "Hold to open", held: "Open", until: "until", closeNow: "Close now", done: "Done" },
-      insights: { title: "Insights", days: ["M", "T", "W", "T", "F", "S", "S"], stopped: "Stopped", unblocked: "Unblocked",
-        resisted: "Resisted", unblocks: "Unblocks", focus: "Focus", focusValue: "30m" }
+    /* the surface */
+    top: {
+      one: "Don’t fight", two: "the urge.", three: "Moat it.",
+      line: "Moat closes the apps you keep opening without meaning to.",
+      small: "For iPhone",
+      phone: "An iPhone you can use"
     },
+    /* the drawbridge */
+    bridge: {
+      title: "Raise the drawbridge.",
+      line: "To get back in you hold a button, wait, or do three sums.",
+      hold: "Hold to cross",
+      down: "The bridge is down.",
+      up: "The bridge is up again."
+    },
+    /* under water */
+    sink: {
+      title: "Instagram can’t swim.",
+      line: "Close it by hand, for an hour, on a schedule, at a place, or after a daily limit."
+    },
+    /* the diving bell */
+    bell: {
+      heading: "Read your messages without ending up in Reels.",
+      line: "Lite opens Instagram without the parts you switched off.",
+      aria: "Instagram’s messages, and nothing else",
+      title: "Messages",
+      rows: [
+        ["Noor", "Friday, seven, my place?"],
+        ["Mum", "Did you eat?"],
+        ["Tom", "The keys are under the pot"],
+        ["Climbing", "Lena: who has the rope"],
+        ["Sam", "ok"],
+        ["Dad", "Call me when you can"]
+      ]
+    },
+    /* the bottom */
+    foot: { credit: "Designed and built by Rayane El Metni.", back: "Back to the bench" },
 
-    guard: {
-      title: "You pick what to guard and when the moat fills",
-      sub: "Ready-made lists or single apps and sites. A block closes by hand, for a focus session, on a schedule, at a place or after a daily limit, and you choose its toll in advance.",
-      aria: "Moat's block editor: the block Deep work guards three apps, closes on a schedule, and unblocking costs a press and hold",
-      hint: "Tap a toll to choose it"
+    /* ---------- on the phone ---------- */
+    apps: {
+      instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", x: "X",
+      crux: "crux", coach: "case coach", drive: "Drive", glossary: "Glossary", matrix: "Matrix", stakes: "stakes",
+      fridge: "Fridge", notes: "Notes", moat: "Moat"
     },
-    urge: {
-      title: "Reach for a guarded app and the shield is already up",
-      sub: "The shield shows the reason you wrote for the block. Close is the big button; unblocking is the quiet one beside it.",
-      aria: "A thumb taps a video app on the home screen and Moat's shield appears over it with the block's name, its reason and a Close button"
+    home: {
+      bar: "Home", search: "Search",
+      note: "Someone you barely know posted a story.", now: "now"
     },
-    cross: {
-      title: "Crossing costs the effort you chose; staying out costs one tap",
-      sub: "Hold for a second and a half, wait out a draining ring, type a line, solve sums, breathe or scan a tag. Then the drawbridge drops for the minutes you allowed and lifts again on its own.",
-      aria: "Moat's toll screen: press and hold the circle to open the app for five minutes, or tap Stay focused",
-      try: "Press and hold the circle on the phone",
-      keepAria: "The keep in its moat: the drawbridge drops when you cross and splashes land in the water when you stay",
-      again: "Again",
-      crossed: "The drawbridge is down for five minutes.",
-      stayed: "The urge splashed into the moat."
+    tabs: { today: "Today", liteapps: "Lite", insights: "Insights" },
+    block: {
+      name: "Deep work", why: "You set this time aside for work that matters.",
+      close: "Close", lite: "Open lite", unblock: "Unblock…"
+    },
+    today: {
+      hand: "Try a blocked app", play: "Start 30 minutes",
+      shut: "on, hold to open", open: "open for now, tap to close", off: "off, tap to close the apps"
+    },
+    hold: { stay: "Stay focused", label: "Hold to open" },
+    lite: {
+      back: "Back", open: "Open", hide: "Hide", options: "Options", limits: "Limits", daily: "Daily time", off: "Off", min: "{n} min", stop: "Stop after",
+      close: "Close", reload: "Reload",
+      reels: "Reels", explore: "Explore", stories: "Stories", messages: "Messages", suggested: "Suggested",
+      shorts: "Shorts", home: "Home", related: "Related", comments: "Comments", foryou: "For you", live: "Live",
+      pause: "Pause", grey: "Gray"
     },
     insights: {
-      title: "Afterwards, Insights shows how often the moat held",
-      sub: "Seven days of stops against unblocks, with urges resisted and minutes of focus beside them.",
-      aria: "Moat's Insights screen: 6 stops this week, 4 urges resisted, 2 unblocks, 30 minutes of focus, with stops and unblocks per day"
+      stopped: "Stopped", unblocked: "Unblocked", resisted: "Resisted", unblocks: "Unblocks", focus: "Focus", min: "m",
+      days: ["S", "M", "T", "W", "T", "F", "S"]
     },
-
-    invented: "Block names, counts and times on the phones are invented.",
-    footer: "Designed and built by Rayane El Metni."
+    feed: {
+      names: ["your story", "noor", "tom.v", "lena", "sam"],
+      suggested: "Suggested for you", live: "LIVE", explore: "Explore", following: "Following", foryou: "For you", back: "Back to the feed"
+    },
+    fridge: {
+      title: "Half a lemon, mustard.", mustard: "mustard",
+      once: "Checked once.", twice: "Checked twice. Same lemon.", more: "Checked {n} times. Same lemon."
+    },
+    notes: {
+      title: "App ideas",
+      one: "app that stops me opening apps", done: "done, see dock",
+      two: "app that stops me making apps"
+    },
+    own: {
+      open: "Open its page",
+      day: "FRI 6 NOV", term: "latency", also: "Also", alias: "LAG, RESPONSE TIME",
+      ask: "So, where would you start?",
+      drive: "Knowledge check for teams",
+      glossary: "Tech terms in plain English",
+      matrix: "Ranks workshop ideas into a roadmap",
+      stakes: "Deadlines with a real consequence"
+    },
+    /* read out by a screen reader when the screen changes */
+    say: {
+      home: "Home screen",
+      blocked: "{app} is closed. {block} is on.",
+      feed: "{app} is open for five minutes.",
+      today: "Moat, Today. {left} left.",
+      hold: "Hold to open"
+    }
   }
 });

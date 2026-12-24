@@ -1,0 +1,101 @@
+/* One picture, 1440 wide. Every place in it is written in units of the picture: --u is one of them in px, --k the same without the px. */
+:root{--u:1px;
+  --sky:#F4FAFC;--sky2:#DCEEF5;--hills:#C3DEE8;--hills2:#AFD2DF;
+  --s0:#D3EBF3;--s1:#A6D8E8;--s2:#6FC2DC;--s3:#45AFD1;--ripl:#fff;--rips:#2F93B5;
+  --wall:#0B4A60;--wall2:#0A4054;--cope:#C6E0EA;--cope2:#9FC8D7;--joint:#1A6078;--onwall:#F4FAFC;--onwall2:#BFE0EC;
+  --d0:#0F7797;--d1:#0E7090;--d2:#0D6986;--d3:#0C5A75;--d4:#0B4A60;--d5:#083849;--d6:#062936;--d7:#041D27;
+  --keep:#FFFFFF;--keep2:#D5E7EE;--keep3:#B4D2DE;--isle:#EAF5F9;--isle2:#9CC6D5;--plank:#E0703F;--plank2:#A8451F;--chain:#0B3442;
+  --lett:#0B3442;--wet:#FFFFFF;--shaft:.2;--z1:#5B6A60;--z2:#1E2F30;
+  --disp:"Bricolage Grotesque","Headline until then","Albert Sans",sans-serif;--text:"Albert Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{
+  --sky:#0A131A;--sky2:#142736;--hills:#0F1E29;--hills2:#0C1821;
+  --s0:#1D3A4E;--s1:#1B4059;--s2:#1F5272;--s3:#24668F;--ripl:#9CC6E2;--rips:#102A3B;
+  --wall:#16252F;--wall2:#101C25;--cope:#2B4253;--cope2:#1F3240;--joint:#24394A;--onwall:#E2EDF4;--onwall2:#9FB6C6;
+  --d0:#1A5073;--d1:#194B6C;--d2:#184867;--d3:#133A54;--d4:#0F2E43;--d5:#0B2231;--d6:#081822;--d7:#050F16;
+  --keep:#DCE8F0;--keep2:#A9C0CF;--keep3:#7D9BAE;--isle:#33505F;--isle2:#1C3340;--plank:#F07F52;--plank2:#A74A25;--chain:#C4D6E2;
+  --lett:#E2EDF4;--wet:#C4E6FA;--shaft:.1;--z1:#38433F;--z2:#121C1F}}
+*{box-sizing:border-box}
+html{background:var(--sky);-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(var(--sky),var(--d7));color:var(--i);font-family:var(--text);overflow-x:hidden}
+/* what stands there while the headline face loads, as wide as the headline face */
+@font-face{font-family:"Headline until then";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold");font-weight:700 800;size-adjust:92%}
+h1,h2,p{margin:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--i);color:var(--g);padding:12px 16px;border-radius:8px}
+.pic{position:relative;width:100%;height:calc(4820*var(--u));overflow:hidden}
+#scene{position:absolute;inset:0}#scene svg{position:absolute;left:0;width:100%;display:block}
+.pic main,.pic section{position:static}
+/* everything is placed from the middle of the picture, so a wide window only sees more moat */
+.pic section>*,.top,footer{position:absolute;left:calc(50% + (var(--x) - 720)*var(--u));top:calc(var(--y)*var(--u))}
+.top{--x:96;--y:34;display:flex;align-items:center;gap:10px;font:700 calc(24*var(--u))/1 var(--disp);letter-spacing:-.02em;color:var(--i)}
+.top img{width:calc(38*var(--u));height:calc(38*var(--u));border-radius:22.500%;outline:1px solid rgba(159,182,198,.28);outline-offset:-1px}
+h1,h2,.end strong{font-family:var(--disp);font-weight:800;letter-spacing:-.026em;font-variation-settings:"opsz" 96;text-wrap:balance}
+h1{--x:90;--y:169;font-size:calc(181*var(--u));line-height:.905;color:var(--lett);white-space:nowrap}
+.says{--x:96;--y:690;width:calc(660*var(--u));color:var(--onwall)}
+.says p{font-size:calc(31*var(--u));line-height:1.26;font-weight:500;letter-spacing:-.012em;width:calc(560*var(--u));text-wrap:balance}
+.says small{position:relative;width:max-content;display:block;font-size:max(14px,calc(18*var(--u)));line-height:1.3;color:var(--onwall2);margin-top:calc(8*var(--u));white-space:nowrap}.says small span{display:block}.says small .wet{position:absolute;left:0;top:0;color:var(--lett);clip-path:inset(100% 0 0 0)}
+.s1 .phone{--x:944;--y:46;--s:calc(.8008*var(--k,1));z-index:2}
+#lap{--x:0;--y:0;z-index:3;pointer-events:none}#bob{--x:0;--y:0;z-index:1;pointer-events:none}
+#lap svg,#bob svg{position:absolute;left:0;top:0;overflow:visible;transform-origin:0 0;transform:scale(var(--k,1))}
+.un{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,1))}.un svg{position:absolute;overflow:visible}
+/* the keep */
+.s2 .tx{--x:800;--y:1206;width:calc(580*var(--u))}
+.s2 h2{font-size:calc(104*var(--u));line-height:.92;color:var(--lett)}
+.s2 p{font-size:calc(28*var(--u));line-height:1.35;font-weight:500;letter-spacing:-.01em;color:var(--lett);margin-top:calc(26*var(--u));width:calc(440*var(--u));text-wrap:pretty}
+#keep{--x:20;--y:990}#keep svg{position:absolute;left:0;top:0;display:block;overflow:visible;transform-origin:0 0;transform:scale(var(--k,1))}
+.cross{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  --x:800;--y:1604;width:calc(540*var(--u));height:calc(84*var(--u));border-radius:calc(20*var(--u));background:var(--g);box-shadow:inset 0 0 0 2.5px var(--deep),0 calc(14*var(--u)) calc(30*var(--u)) calc(-14*var(--u)) rgba(4,35,46,.55);overflow:hidden}
+.cross:focus-visible{outline:3px solid var(--i);outline-offset:4px}
+.cross .fill{position:absolute;inset:0}.cross .fill svg{position:absolute;left:-100%;top:0;width:110.7143%;height:100%;display:block;transform:translateX(calc(var(--p,0)*87.5%))}
+.cross .t{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(27*var(--u))/1 var(--text);letter-spacing:-.01em;color:var(--i)}
+.cross .t.on{color:var(--onw);clip-path:inset(0 calc(93% - var(--p,0)*100%) 0 0)}
+/* half in the water */
+.swim{--x:84;--y:1873;font-size:calc(132*var(--u));line-height:1;white-space:nowrap;width:calc(1272*var(--u));z-index:1}
+.swim span{display:block}.swim .dry{color:var(--lett)}.swim .wet{position:absolute;left:0;top:0;color:var(--wet)}
+.s3 p{--x:120;--y:2262;width:calc(440*var(--u));font-size:calc(30*var(--u));line-height:1.34;font-weight:500;letter-spacing:-.01em;color:#F4FAFC;text-wrap:pretty}
+#sink,#silt{--x:0;--y:0}
+/* the bell */
+.s4 .tx{--x:120;--y:3010;width:calc(570*var(--u));color:#EEF7FB}
+.s4 h2{font-size:calc(80*var(--u));line-height:.95}
+.s4 p{font-size:calc(27*var(--u));line-height:1.38;font-weight:500;letter-spacing:-.01em;margin-top:calc(28*var(--u));width:calc(430*var(--u));color:#CFE5EE;text-wrap:pretty}
+#bell{--x:760;--y:2790;width:calc(560*var(--u));height:calc(800*var(--u))}
+#bell>div{position:absolute;left:0;top:0;width:560px;height:800px;transform-origin:0 0;transform:scale(var(--k,1))}.sway{position:absolute;inset:0;transform-origin:280px 23px}
+#bell svg.b{position:absolute;inset:0;overflow:visible}
+.msg{position:absolute;left:92px;top:196px;width:376px;height:470px;border-radius:26px;background:#fff;color:#0B1C24;overflow:hidden;box-shadow:0 18px 40px -16px rgba(4,35,46,.45),0 0 0 1px rgba(11,52,66,.08);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+.msg header{display:flex;align-items:center;gap:11px;padding:18px 20px 12px;font-size:21px;font-weight:700;letter-spacing:-.02em}.msg header img{width:30px;height:30px;border-radius:7px}
+.msg ul{list-style:none;margin:0;padding:0}.msg li{display:flex;gap:13px;align-items:center;padding:7px 20px}
+.msg i{flex:none;width:50px;height:50px;border-radius:50%;display:block;overflow:hidden}.msg i svg{display:block}
+.msg b{display:block;color:#0B1C24;font-size:15.500px;line-height:20px;font-weight:600}.msg span{flex:1;min-width:0;font-size:14.500px;line-height:19px;color:#5B6F78}.msg .new span{color:#0B1C24;font-weight:500}.msg em{width:9px;height:9px;border-radius:50%;background:#1583A7}
+/* the bottom */
+.end{--x:420;--y:4030;width:calc(600*var(--u));text-align:center;color:#F4FAFC}
+.end img{width:calc(132*var(--u));height:calc(132*var(--u));border-radius:22.500%;outline:1px solid rgba(191,224,236,.3);box-shadow:0 0 calc(90*var(--u)) calc(10*var(--u)) rgba(28,156,196,.34)}
+.end strong{display:block;font-size:calc(150*var(--u));line-height:1;margin-top:calc(18*var(--u))}
+footer{--x:420;--y:4694;width:calc(600*var(--u));text-align:center;font-size:max(15px,calc(18*var(--u)));line-height:1.4;color:#CFE5EE}
+footer a{display:inline-block;color:#F4FAFC;font-weight:600;text-underline-offset:4px;text-decoration-thickness:1.500px;padding:10px 12px}
+footer a:focus-visible{outline:3px solid #7CC4DE;border-radius:6px}
+
+/* ---------- a visitor's phone: the same picture, narrower and in one column ---------- */
+@media (max-width:759px){
+  .pic{height:calc(4200*var(--u))}
+  .pic section>*,.top,footer{left:calc(50% + (var(--x) - 195)*var(--u))}
+  .top{--x:22;--y:18;font-size:calc(20*var(--u))}.top img{width:calc(30*var(--u));height:calc(30*var(--u))}
+  h1{--x:19;--y:60;font-size:calc(80*var(--u));line-height:.9}
+  .says{--x:22;--y:286;width:calc(346*var(--u));color:var(--i)}.says p{font-size:calc(20*var(--u));line-height:1.32;width:calc(330*var(--u))}.says small .wet{display:none}.says small{font-size:max(15px,calc(15*var(--u)));margin-top:calc(5*var(--u));color:var(--m)}
+  .s1 .phone{--x:41.500;--y:382;--s:calc(.672*var(--k,1))}
+  .s2 .tx{display:contents}.s2 h2,.s2 p{position:absolute;left:calc(50% + (var(--x) - 195)*var(--u));top:calc(var(--y)*var(--u))}.s2 h2{--x:22;--y:1196;font-size:calc(58*var(--u));width:calc(346*var(--u))}.s2 p{--x:22;--y:1719;font-size:calc(19*var(--u));margin-top:0;width:calc(346*var(--u))}
+  #keep{--x:32;--y:1304}
+  .cross{--x:22;--y:1790;width:calc(346*var(--u));height:calc(60*var(--u));border-radius:calc(16*var(--u))}.cross .t{font-size:calc(20*var(--u))}
+  .swim{--x:19;--y:1894;font-size:calc(71*var(--u));line-height:.94;width:calc(360*var(--u));white-space:normal}
+  .s3 p{--x:22;--y:2082;width:calc(330*var(--u));font-size:calc(20*var(--u))}
+  .s4 .tx{--x:22;--y:2672;width:calc(340*var(--u))}.s4 h2{font-size:calc(46*var(--u))}.s4 p{font-size:calc(19*var(--u));margin-top:calc(14*var(--u));width:calc(320*var(--u))}
+  #bell{--x:20;--y:2958;width:calc(350*var(--u));height:calc(500*var(--u))}#bell>div{transform:scale(calc(.625*var(--k,1)))}
+  .end{--x:45;--y:3690;width:calc(300*var(--u))}.end img{width:calc(84*var(--u));height:calc(84*var(--u))}.end strong{font-size:calc(88*var(--u));margin-top:calc(10*var(--u))}
+  footer{--x:22;--y:4096;width:calc(346*var(--u));font-size:15px}footer a{padding:12px 16px}
+}
+/* a phone has less room beside the light shafts, so they are fainter behind the sentence */
+@media (max-width:759px){:root{--shaft:.09}}
+
+/* the bridge can be held, and what floats can be pushed */
+#keep{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#keep .mv #bridge{cursor:pointer}
+#bob .ride{pointer-events:auto}#silt .pf{pointer-events:none}
+/* the small line with the water behind it */
+.says small .wet{-webkit-text-stroke:.35px currentColor}#bob,#sink,#silt{-webkit-user-select:none;user-select:none}
