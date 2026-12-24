@@ -14,7 +14,7 @@ window.COPY = {
     
     contact: {
       email: "",                          
-      linkedin: ""  
+      linkedin: "https://www.linkedin.com/in/rayane-el-metni/"  /* from his CV of 20 Sep 2026 */
     },
     linkedin: "LinkedIn",
     title: "Rayane El Metni",
@@ -37,9 +37,9 @@ window.COPY = {
     coach:    { name: "case coach", line: "Practise case interviews out loud, with a spoken interviewer, exhibits and drills.", platform: "Web, spoken",
                 bench: "case-interview practice, out loud",
                 world: "For consulting candidates: a spoken interviewer runs the case, puts exhibits on the desk, then drills what slipped.", fact: "Web, spoken" },
-    moat:     { name: "Moat", line: "Locks the iPhone apps that eat your time; getting back in costs an effort you chose.", platform: "iPhone",
+    moat:     { name: "Moat", line: "Moat closes the apps you keep opening without meaning to.", platform: "iPhone",
                 bench: "locks the iPhone apps that eat time",
-                world: "Locks the iPhone apps that eat your time, on a schedule, a place or a daily limit. Getting back in costs an effort you chose in advance.", fact: "iPhone" },
+                world: "Moat closes the apps you keep opening without meaning to. You choose when: on a schedule, at a place or after a daily limit.", fact: "iPhone" },
     drive:    { name: "Drive", line: "A knowledge check for teams: one quiz, a pass mark on every topic, the score on a speedometer.", platform: "Web",
                 bench: "knowledge check for teams",
                 world: "A knowledge check before a training: one quiz across every topic, 80% to pass each, the result on a speedometer and a certificate.", fact: "Web" },

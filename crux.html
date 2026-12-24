@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>crux</title>
 <meta name="description" content="crux: a focus guard for deep work, on the Mac.">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="crux-favicon.svg" type="image/svg+xml">
 <script src="copy.js"></script>
 <script src="copy-crux.js"></script>
@@ -18,13 +20,13 @@ r.classList.add('js');var fb=location.hash==='#from-bench';try{fb=fb||!!sessionS
 /* crux's own tokens: Ember (dark) and Ivory (light). The accent means one thing: time you still have. */
 :root{
   --ground:#F4EFE6; --plate:#FFFCF6; --sunk:#E8DFCE; --border:#C9BAA1; --hair:#DCD2C2;
-  --ink3:#9A8E79; --ink2:#6E6453; --ink:#211C15; --acc:#A8421D; --hi:#C4551F; --dim:#D8C6AC; --on-acc:#FFF7F0;
+  --ink3:#756B5A; --ink2:#6E6453; --ink:#211C15; --acc:#A8421D; --hi:#C4551F; --dim:#D8C6AC; --on-acc:#FFFFFF;
   --edge:#211C15; --shade:60,40,20;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root{
   --ground:#14110D; --plate:#1C1813; --sunk:#2A2219; --border:#55483A; --hair:#2E261D;
-  --ink3:#776C5E; --ink2:#ABA091; --ink:#F4EEE4; --acc:#C2542B; --hi:#E3763F; --dim:#7B3A21; --on-acc:#FFF4EC;
+  --ink3:#8C8171; --ink2:#ABA091; --ink:#F4EEE4; --acc:#C2542B; --hi:#E3763F; --dim:#7B3A21; --on-acc:#FFFFFF;
   --edge:#FFFFFF; --shade:0,0,0; color-scheme:dark}}
 :root{
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
@@ -33,15 +35,18 @@ r.classList.add('js');var fb=location.hash==='#from-bench';try{fb=fb||!!sessionS
   --view:.32s; --settle:.2s; --micro:.12s;
   --panel:cubic-bezier(.25,.9,.3,1); /* spring 0.40 / 0.90: no overshoot */
   /* fixed-dark HUD surfaces */
-  --hud:#1C1813; --well:#14110D; --rim:#55483A; --hud-ink:#F4EEE4; --hud-ink2:#ABA091; --hud-ink3:#776C5E; --hud-acc:#C2542B; --hud-hi:#E3763F; --hud-dim:#7B3A21;
+  --hud:#1C1813; --well:#14110D; --rim:#55483A; --hud-ink:#F4EEE4; --hud-ink2:#ABA091; --hud-ink3:#8C8171; --hud-acc:#C2542B; --hud-hi:#E3763F; --hud-dim:#7B3A21;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums}
 ::selection{background:color-mix(in srgb,var(--hi) 30%,transparent)}
 a{color:inherit}
+a,button,[role="slider"]{touch-action:manipulation}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;padding:12px 16px;border-radius:6px;background:var(--ink);color:var(--ground);font:600 14px/1 var(--sans)}
+.skip:focus{top:12px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* plates: everything that acts is a plate (6 px radius, hairline); filled = the one primary */
@@ -55,6 +60,7 @@ a{color:inherit}
 .plate:active{transform:scale(.97)}
 .plate[aria-pressed="true"]{background:var(--sunk);border-color:var(--border)}
 .plate kbd{font:500 12px var(--mono);opacity:.75;padding-left:9px;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 35%,transparent)}
+.plate.fill kbd{opacity:1}
 .tag{display:inline-flex;align-items:center;gap:8px;font:500 13px/1.3 var(--sans);color:var(--ink2)}
 .tag svg{width:14px;height:14px;flex:none}
 /* a straight plate for the folder and the length: never cut from the rim */
@@ -145,7 +151,7 @@ h1,h2,h3{text-wrap:balance}
 .tk .acts{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:clamp(28px,9vh,90px)}
 .tk .acts .quiet{display:flex;gap:8px;flex-wrap:wrap}
 .tk .plate{background:#1C1813;border-color:#55483A;color:#F4EEE4}
-.tk .plate.fill{background:#C2542B;border-color:#C2542B;color:#FFF4EC;position:relative}
+.tk .plate.fill{background:#C2542B;border-color:#C2542B;color:#FFFFFF;position:relative}
 .tk .drain{display:block;height:2px;background:#C2542B;margin-top:4px;width:100%;transform-origin:0 50%}
 .tk .bt{display:flex;flex-direction:column}
 .tk .in{opacity:0;transform:translateY(8px)}
@@ -164,7 +170,7 @@ h1,h2,h3{text-wrap:balance}
   transition:width var(--view) var(--panel),height var(--view) var(--panel),margin var(--view) var(--panel),border-radius var(--view) var(--panel);touch-action:none;user-select:none}
 .pill:active{cursor:grabbing}
 .pill[data-shape="disc"]{width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:52px}
-.pill[data-shape="bar"]{width:44px;height:176px;margin:-88px 0 0 -22px;border-radius:22px}
+.pill[data-shape="bar"]{width:58px;height:176px;margin:-88px 0 0 -29px;border-radius:22px}
 .pill .pa{position:absolute;left:20px;top:16px;right:150px;transition:opacity .16s}
 .pill .pa .t{display:flex;align-items:center;gap:9px;font-size:15px;color:var(--hud-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill .pa .l{font-size:12.5px;color:var(--hud-ink);margin:3px 0 0 25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -218,7 +224,7 @@ h1,h2,h3{text-wrap:balance}
 .spec .pic{position:relative;border:1px solid var(--hair);border-radius:8px;background:var(--plate);display:grid;place-items:center;overflow:hidden}
 .spec figcaption{font-size:14px;color:var(--ink2);text-wrap:pretty}
 .spec figcaption b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:2px}
-.mb{position:absolute;left:0;right:0;top:0;height:26px;background:var(--sunk);display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 12px;font:500 11px var(--mono);color:var(--ink2)}
+.mb{position:absolute;left:0;right:0;top:0;height:26px;background:var(--sunk);display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 12px;font:500 11px var(--mono);color:var(--ink)}
 .mb .dot{width:11px;height:11px}
 .vline{font:500 13px/1.5 var(--mono);color:var(--ink);padding:10px 12px;border:1px solid var(--hair);border-radius:6px;background:var(--ground);white-space:nowrap}
 .vline i{font-style:normal;color:var(--ink3)}
@@ -255,12 +261,15 @@ footer p{margin:0}
   .lockup .tagline{font-size:18px;margin-top:12px}
   .lockup .who,.lockup .how{font-size:14.5px;margin-top:6px}
   .lockup .fact{margin-top:6px}
-  .dialbox{display:block;height:calc(105vw + 6px);margin-top:4px}
+  .dialbox{display:block;height:calc(88vw + 6px);margin-top:0}
   .task{margin-top:0;padding-top:12px}
   .col .title{margin-top:6px}
   .durs{margin-top:10px}
   .durs{gap:5px}
-  .durs .plate{height:30px;padding:0 7px}
+  .plate,.durs .plate,.col .acts .plate{height:44px}
+  .plate.glyph{width:44px}
+  .durs{flex-wrap:wrap}
+  .durs .plate{padding:0 9px}
   .start kbd{display:none}
   .start{margin-top:10px}
   .col{padding-bottom:10px}
@@ -306,6 +315,7 @@ footer p{margin:0}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
 <header class="top top-in">
   <a class="plate" href="index.html" id="back" aria-label="Back to Rayane's bench">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.bench">Bench</span></a>
@@ -330,21 +340,21 @@ footer p{margin:0}
     <div class="dialbox" aria-hidden="true"></div>
     <div class="task">
       <div class="layer" id="idle">
-        <div class="meta lay"><span class="chip" data-copy="crux.folder">Stats</span><span class="clock" id="idleClock">22<b>:</b>07 &rarr; 22<b>:</b>52</span></div>
-        <p class="title lay" data-copy="crux.task">Chapter 3: hash indexes</p>
+        <div class="meta lay"><span class="chip" data-copy="crux.folder">Study</span><span class="clock" id="idleClock">22<b>:</b>07 &rarr; 22<b>:</b>52</span></div>
+        <p class="title lay" data-copy="crux.task">Chapter 3: tides</p>
         <div class="durs lay" role="group" aria-label="Block length" data-copy-aria="crux.lengthLabel">
           <button class="plate" type="button" data-m="15">15 MIN</button><button class="plate" type="button" data-m="25">25 MIN</button><button class="plate" type="button" data-m="40">40 MIN</button><button class="plate" type="button" data-m="60">60 MIN</button><button class="plate free" type="button" id="freeMin" aria-label="Minutes: 45. Arrow keys or scroll to change"><b id="freeNum">45</b><small>min</small></button>
         </div>
         <div class="lay"><button class="plate fill start" type="button" id="startBtn"><span data-copy="crux.start">Start</span> <kbd>&#8984;&#8617;</kbd></button></div>
       </div>
       <div class="layer" id="run" hidden>
-        <div class="meta lay"><span class="chip" data-copy="crux.folder">Stats</span><span class="clock" id="runClock">22<b>:</b>07 &rarr; 22<b>:</b>52</span></div>
-        <p class="title lay" data-copy="crux.task">Chapter 3: hash indexes</p>
-        <p class="sum lay" data-copy="crux.summary">Exercises 3 to 5, then the split rule in your own words</p>
+        <div class="meta lay"><span class="chip" data-copy="crux.folder">Study</span><span class="clock" id="runClock">22<b>:</b>07 &rarr; 22<b>:</b>52</span></div>
+        <p class="title lay" data-copy="crux.task">Chapter 3: tides</p>
+        <p class="sum lay" data-copy="crux.summary">Sections 3.1 to 3.4, then the two bulges in your own words</p>
         <ul class="steps lay">
-          <li class="now"><span data-disc=".45" data-size="14" data-kind="run"></span><span data-copy="crux.steps.0">hashing exercise</span></li>
-          <li><span data-disc="0" data-size="14"></span><span data-copy="crux.steps.1">index the sample table</span></li>
-          <li class="done"><span data-disc="1" data-size="14" data-kind="spent"></span><span data-copy="crux.steps.2">verify checksums</span></li>
+          <li class="now"><span data-disc=".45" data-size="14" data-kind="run"></span><span data-copy="crux.steps.0">read 3.1 to 3.4</span></li>
+          <li><span data-disc="0" data-size="14"></span><span data-copy="crux.steps.1">draw the two bulges</span></li>
+          <li class="done"><span data-disc="1" data-size="14" data-kind="spent"></span><span data-copy="crux.steps.2">note why high water shifts</span></li>
         </ul>
         <div class="acts lay">
           <button class="plate" type="button" id="viewBtn" title="Whole day or arc (D)" data-copy-title="crux.wholeDay" aria-pressed="false">
@@ -356,7 +366,7 @@ footer p{margin:0}
   </div>
 </section>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="s" id="planner" aria-labelledby="h-pn">
     <div class="head"><div><h2 id="h-pn" data-copy="crux.titles.planner">You plan the day by dragging tasks onto a 24-hour dial</h2><p class="lede" data-copy="crux.planner.lede">Midnight sits at the top. A task snaps to five minutes, wears its folder's colour and never lands on top of another; ⌘Z takes it back.</p></div></div>
     <div class="pn">
@@ -392,8 +402,8 @@ footer p{margin:0}
         <svg class="rim" id="toRim" aria-hidden="true"><g id="toRimG"></g></svg>
         <div class="left">
           <p class="q in" style="--k:1"><span data-copy="crux.takeover.quip" class="q1">The feed refills.</span> <span data-copy="crux.takeover.quipTail">The chapter does not.</span></p>
-          <p class="why in" style="--k:1" data-copy="crux.takeover.why">YouTube, 40 s so far, during Chapter 3: hash indexes.</p>
-          <div class="row in" style="--k:2"><span data-disc=".45" data-size="15" data-kind="run" data-hud></span><span data-copy="crux.task">Chapter 3: hash indexes</span></div>
+          <p class="why in" style="--k:1" data-copy="crux.takeover.why">YouTube, 40 s so far, during Chapter 3: tides.</p>
+          <div class="row in" style="--k:2"><span data-disc=".45" data-size="15" data-kind="run" data-hud></span><span data-copy="crux.task">Chapter 3: tides</span></div>
           <div class="acts in" style="--k:3">
             <span class="bt"><button class="plate fill" type="button" id="toBack"><span data-copy="crux.takeover.back">Back to task</span> <kbd><span data-copy="crux.takeover.closes">closes youtube.com</span> &#9166;</kbd></button><i class="drain" id="drain"></i></span>
             <span class="quiet"><button class="plate" type="button" tabindex="-1"><span data-copy="crux.takeover.keep">Keep it open</span> <kbd>&#8679;&#9166;</kbd></button><button class="plate" type="button" tabindex="-1"><span data-copy="crux.takeover.need">I need this</span> <kbd>R</kbd></button></span>
@@ -411,8 +421,8 @@ footer p{margin:0}
         <button class="plate glyph" type="button" data-shape="disc" aria-label="Disc" data-copy-aria="crux.pill.shapes.1" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         <button class="plate glyph" type="button" data-shape="bar" aria-label="Drain bar" data-copy-aria="crux.pill.shapes.2" aria-pressed="false"><svg width="10" height="18" viewBox="0 0 10 18"><rect x="1.5" y="1" width="7" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="8" width="3" height="7" rx="1.5" fill="currentColor"/></svg></button>
       </div>
-      <div class="pill" id="pillEl" data-shape="pill" role="img" aria-label="Floating pill: Chapter 3, hash indexes, minutes left counting down">
-        <div class="pa"><div class="t"><span data-disc=".45" data-size="16" data-kind="run" data-hud></span><span data-copy="crux.task">Chapter 3: hash indexes</span></div><div class="l" data-copy="crux.summary">Exercises 3 to 5, then the split rule in your own words</div></div>
+      <div class="pill" id="pillEl" data-shape="pill" role="img" aria-label="Floating pill: Chapter 3, tides, minutes left counting down">
+        <div class="pa"><div class="t"><span data-disc=".45" data-size="16" data-kind="run" data-hud></span><span data-copy="crux.task">Chapter 3: tides</span></div><div class="l" data-copy="crux.summary">Sections 3.1 to 3.4, then the two bulges in your own words</div></div>
         <div class="cnt"><span class="num" id="pillNum"><i>32</i></span><span class="unit" data-copy="crux.min">min</span></div>
         <div class="rail"><svg id="railSvg"></svg></div>
         <div class="tank" id="tank"></div>
@@ -439,10 +449,10 @@ footer p{margin:0}
     <div class="spec">
       <figure><div class="pic" aria-hidden="true"><div class="mb"><span>Fri 22:20</span><span class="dot" data-disc=".7" data-size="11" data-kind="mark"></span></div><span data-disc=".7" data-size="44" data-kind="mark" style="margin-top:18px"></span></div>
         <figcaption><b data-copy="crux.spec.0.title">On the Mac</b><span data-copy="crux.spec.0.text">Menu bar, floating pill, full-screen takeover.</span></figcaption></figure>
-      <figure><div class="pic" aria-hidden="true"><div class="vline">- [ ] <span data-copy="crux.task">Chapter 3: hash indexes</span> <i>~45min</i></div></div>
+      <figure><div class="pic" aria-hidden="true"><div class="vline">- [ ] <span data-copy="crux.task">Chapter 3: tides</span> <i>~45min</i></div></div>
         <figcaption><b data-copy="crux.spec.1.title">Your own task list</b><span data-copy="crux.spec.1.text">Pick a task from your notes. crux writes the time back.</span></figcaption></figure>
-      <figure><div class="pic" aria-hidden="true"><div class="seen"><span>Edge</span><span>youtube.com</span><span><s>/watch?v=&hellip;</s></span></div></div>
-        <figcaption><b data-copy="crux.spec.2.title">Sees the site, not the page</b><span data-copy="crux.spec.2.text">It knows when you drift, never what you read.</span></figcaption></figure>
+      <figure><div class="pic" aria-hidden="true"><div class="seen"><span>Your tasks</span><span>Your tabs</span><span>Your day</span></div></div>
+        <figcaption><b data-copy="crux.spec.2.title">Your information stays yours</b><span data-copy="crux.spec.2.text">crux runs on your Mac and sends nothing to anyone.</span></figcaption></figure>
       <figure><div class="pic" aria-hidden="true"><div class="specimen"><b>32</b><div class="sw"><i style="background:#14110D"></i><i style="background:#2A2219"></i><i style="background:#7B3A21"></i><i style="background:#E3763F"></i><i style="background:#F4EFE6"></i><i style="background:#E8DFCE"></i><i style="background:#D8C6AC"></i><i style="background:#C4551F"></i></div></div></div>
         <figcaption><b data-copy="crux.spec.3.title">Ember and Ivory</b><span data-copy="crux.spec.3.text">The accent means one thing: time you still have.</span></figcaption></figure>
     </div>
@@ -592,9 +602,10 @@ function hh(){return hero.clientHeight;}
 function narrow(){return vw()<820;}
 function heroFrame(w){var W=Math.min(w,1480);return {W:W,off:(w-W)/2};}
 function heroTop(){var d=document.querySelector('.dialbox');return d&&narrow()?col.offsetTop+d.offsetTop:214;} /* the dial follows the three first-screen sentences */
-function G0(){var w=vw(),h=hh();if(!narrow()){var F=heroFrame(w);return {cx:F.off+.70*F.W,cy:.53*h,R:.27*Math.min(h,.62*F.W)};}return {cx:.5*w,cy:heroTop()+(1.05*w+6)/2,R:.3*w};}
+function G0(){var w=vw(),h=hh();if(!narrow()){var F=heroFrame(w);return {cx:F.off+.70*F.W,cy:.53*h,R:.27*Math.min(h,.62*F.W)};}return {cx:.5*w,cy:heroTop()+boxK()*(1.05*w+6)/2,R:.3*w};}
+function boxK(){var d=document.querySelector('.dialbox');return d&&d.offsetHeight?d.offsetHeight/(1.05*vw()+6):1;} /* on a phone the arc shrinks with its box, so it never reaches the task */
 function short(){return !narrow()&&window.innerHeight<520;} /* a phone held sideways: the hero fits the screen */
-function G1(){if(short()){var F=heroFrame(vw()),h=hh();return {px:F.off+.62*F.W,py:.62*h,R:.44*h};}return finalGeom(vw(),narrow()?window.innerHeight:Math.max(window.innerHeight,640),heroTop());}
+function G1(){if(short()){var F=heroFrame(vw()),h=hh();return {px:F.off+.62*F.W,py:.62*h,R:.44*h};}var g=finalGeom(vw(),narrow()?window.innerHeight:Math.max(window.innerHeight,640),heroTop());if(narrow()){var k=boxK(),t=heroTop(),m=vw()/2;g.px=m+(g.px-m)*k;g.py=t+(g.py-t)*k;g.R*=k;}return g;}
 function placeCol(){if(narrow()){col.style.left='';return;}var F=heroFrame(vw());col.style.left=f2(F.off+Math.max(24,.05*F.W))+'px';}
 function count(){return Math.max(1,Math.ceil((START0+S.len/60-S.now)*60-1e-6));}
 function renderHero(){

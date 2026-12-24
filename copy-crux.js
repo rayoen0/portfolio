@@ -22,10 +22,10 @@ Object.assign(window.COPY, {
       spec: "It runs on the Mac and works from the task list you already keep"
     },
     specLede: "Tasks stay plain lines in your own notes, so nothing is locked inside the app.",
-    folder: "Stats",
-    task: "Chapter 3: hash indexes",
-    summary: "Exercises 3 to 5, then the split rule in your own words",
-    steps: ["hashing exercise", "index the sample table", "verify checksums"],
+    folder: "Study",
+    task: "Chapter 3: tides",
+    summary: "Sections 3.1 to 3.4, then the two bulges in your own words",
+    steps: ["read 3.1 to 3.4", "draw the two bulges", "note why high water shifts"],
     minUnit: "MIN", min: "min",
     start: "Start",
     lengthLabel: "Block length",
@@ -35,7 +35,7 @@ Object.assign(window.COPY, {
     takeover: {
       lede: "The page greys behind one line that names the site, the time lost and the task. Return closes the tab.",
       quip: "The feed refills.", quipTail: "The chapter does not.",
-      why: "YouTube, 40 s so far, during Chapter 3: hash indexes.",
+      why: "YouTube, 40 s so far, during Chapter 3: tides.",
       back: "Back to task", closes: "closes youtube.com", keep: "Keep it open", need: "I need this",
       stalled: "40 s"
     },
@@ -48,12 +48,12 @@ Object.assign(window.COPY, {
     planner: { lede: "Midnight sits at the top. A task snaps to five minutes, wears its folder's colour and never lands on top of another; \u2318Z takes it back.",
       dialAria: "Today, the whole day, midnight at the top", done: [{ from: 9, to: 10.5, level: .91 }, { from: 11, to: 11.75, level: .62 }, { from: 13, to: 13.67, level: .38 }],
       planned: "planned", empty: "Nothing left to plan.", undo: "Undo", reset: "Reset", notPlanned: "Not planned yet",
-      onDay: [{ title: "Statistics resit: past paper", from: 14.5, to: 15.25 }, { title: "Chapter 3: hash indexes", from: 16, to: 16.75 }, { title: "Gym", from: 18, to: 19 }],
+      onDay: [{ title: "Essay: first draft", from: 14.5, to: 15.25 }, { title: "Chapter 3: tides", from: 16, to: 16.75 }, { title: "Gym", from: 18, to: 19 }],
       bench: [{ title: "Read chapter 4", minutes: 40 }, { title: "Market sizing drill", minutes: 25 }, { title: "Email the study group", minutes: 15 }] },
     spec: [
       { title: "On the Mac", text: "Menu bar, floating pill, full-screen takeover." },
       { title: "Your own task list", text: "Pick a task from your notes. crux writes the time back." },
-      { title: "Sees the site, not the page", text: "It knows when you drift, never what you read." },
+      { title: "Your information stays yours", text: "crux runs on your Mac and sends nothing to anyone." },
       { title: "Ember and Ivory", text: "The accent means one thing: time you still have." }
     ],
     footer: "Designed and built by Rayane El Metni."
