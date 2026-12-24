@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0C0C" media="(prefers-color-scheme: dark)">
 <title>Drive</title>
 <meta name="description" content="Drive: a multiple-choice knowledge test you read like a car's instrument cluster.">
 <link rel="icon" href="drive-favicon.svg" type="image/svg+xml">
@@ -19,7 +21,7 @@
    for readings, IBM Plex Mono for labels. Square corners (radius 2), red stitching as the motif. */
 :root{
   color-scheme:light dark;
-  --g:#FFFFFF;--card:#F3F2EF;--card2:#FAFAF8;--i:#0C0C0C;--i2:#555555;--i3:#767676;--line:#E6E6E6;--line2:#CFCFCF;
+  --g:#FFFFFF;--card:#F3F2EF;--card2:#FAFAF8;--i:#0C0C0C;--i2:#555555;--i3:#6A6A6A;--line:#E6E6E6;--line2:#CFCFCF;
   --red:#E10600;--red-ink:#B80500;--red-t:#FBEAEA;--grn:#15803D;--grn-t:#EAF4EC;--on-red:#FFFFFF;
   --sans:"Instrument Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;
   --cond:"Barlow Condensed","Arial Narrow",sans-serif;
@@ -38,6 +40,7 @@ body{margin:0;background:var(--g);color:var(--i);font:400 16px/1.5 var(--sans);-
 a{color:inherit}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
 h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
 body{font-variant-numeric:tabular-nums}
 ul,ol{list-style:none}
 b{font-weight:600}
@@ -87,7 +90,7 @@ b{font-weight:600}
 .dkey span{display:inline-flex;align-items:center;gap:8px;font:400 13px/1.2 var(--cond);letter-spacing:.06em;color:var(--i2)}
 .dkey i{display:inline-block;width:20px;height:4px;background:var(--i2)}
 .dkey i.t{height:10px;width:14px;background:repeating-linear-gradient(90deg,var(--i2) 0 2px,transparent 2px 6px)}
-@media (max-width:899px){.hero{padding-top:28px}.hero .wrap{grid-template-columns:1fr;gap:28px}.dial{margin:0 auto;max-width:480px}}
+@media (max-width:1023px){.hero{padding-top:28px}.hero .wrap{grid-template-columns:1fr;gap:28px}.dial{margin:0 auto;max-width:480px}}
 
 /* gauge pieces */
 .g-track{fill:none;stroke:var(--line);stroke-width:16}
@@ -122,10 +125,11 @@ b{font-weight:600}
 .cell+.cell{border-left:1px solid var(--line2)}
 .cell:nth-child(4){border-left:0}
 .cell:nth-child(3)::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--red)}
-.cell .mono{font-size:10.5px}
+.cell .mono{font-size:12px}
 .cell .mono b{font-weight:400;color:var(--i3);margin-right:10px}
 .cell .v{display:block;margin-top:10px;font:600 46px/1 var(--cond);letter-spacing:-.005em}
 .cell .v small{font-size:22px;font-weight:500;color:var(--i2);margin-left:4px}
+.cell .v small.pc{margin-left:0}
 .cell .v.w{font-size:30px;line-height:1.15;margin-top:14px}
 .btopics{margin-top:26px}
 .btopics ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:10px}
@@ -175,6 +179,9 @@ b{font-weight:600}
 .verdict p{margin-top:6px;font-size:15.5px;line-height:1.5;max-width:66ch}
 .js:not(.rm) .verdict{animation:rise .32s var(--out)}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.qres .overall{margin-top:14px}
+.qres .stats{margin-top:22px}
+.qres .tsubs{padding:22px 0 0}
 .qfoot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 @media (max-width:759px){.qbody{padding:20px 18px 24px}.qbar{padding:12px 18px}.batt .cell-b{width:84px}.qbar .qt{flex-basis:100%}.batt{margin-left:0}}
 
@@ -185,7 +192,7 @@ b{font-weight:600}
 .tboard{margin-top:24px;max-width:1040px}
 .overall{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;gap:24px;align-items:center;padding:20px 0;border-top:2px solid var(--i);border-bottom:1px solid var(--line)}
 .overall .num{font:600 52px/1 var(--cond)}
-.overall .num small{font-size:20px;color:var(--i2);font-weight:500;margin-left:4px}
+.overall .num small{font-size:20px;color:var(--i2);font-weight:500}
 .vtag{display:inline-flex;align-items:center;gap:10px;font:600 20px/1.1 var(--sans);letter-spacing:-.01em}
 .vtag svg{width:18px;height:14px;flex:none}
 .vtag.almost{color:var(--red-ink)}
@@ -232,7 +239,7 @@ b{font-weight:600}
 .vbig{display:flex;align-items:center;gap:18px;font:500 clamp(44px,4.6vw,64px)/1 var(--sans);letter-spacing:-.035em}
 .vbig svg{width:34px;height:28px;flex:none}
 .stats{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
-.stats .mono{font-size:10.5px}
+.stats .mono{font-size:12px}
 .stats b{display:block;margin-top:8px;font:600 34px/1 var(--cond)}
 .stats b small{font-size:17px;font-weight:500;color:var(--i2);margin:0 4px}
 .cert-act{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
@@ -263,23 +270,57 @@ footer{margin-top:128px;border-top:1px solid var(--line)}
 .foot p:last-child{margin-left:auto}
 @media (max-width:759px){.foot p:last-child{margin-left:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- Drive's own strip and a hero that bleeds off the right edge ---- */
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--i);color:var(--g);padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;font:600 14px/1 var(--sans);text-decoration:none;border-radius:2px}
+.skip:focus{top:6px}
+main:focus{outline:none}
+.top{position:relative;z-index:5;display:flex;align-items:center;gap:6px;height:46px;padding:0 max(16px,var(--gut));background:var(--g)}
+.top .brand{display:inline-flex;align-items:center;gap:10px;height:44px;margin-right:18px;font:600 18px/1 var(--sans);letter-spacing:-.01em;text-decoration:none}
+.top .brand svg{width:24px;height:24px;flex:none}
+.top nav{margin-left:0;display:flex;gap:0}
+.top nav a{min-height:44px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:0 12px;border-radius:0}
+.top .portlink{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 4px 0 12px;font:500 14px/1 var(--sans);color:var(--i);text-decoration:none;border-bottom:0}
+.top .portlink::before{content:"";width:6px;height:6px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:8px}
+@media (hover:hover) and (pointer:fine){.top .portlink:hover{color:var(--red-ink)}}
+.linkish{display:inline-flex;align-items:center;min-height:44px}
+.top .seam{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:4px}
+@media (max-width:899px){.top nav{display:none}}
+@media (min-width:760px) and (max-width:899px){.top nav{display:flex}.top nav a:nth-child(n+4){display:none}}
+.hero{position:relative;padding:0;min-height:min(900px,calc(100svh - 46px));overflow:hidden}
+.hero .wrap{display:block;position:relative;min-height:inherit}
+.hcopy{position:relative;z-index:2;padding-top:64px;max-width:400px}
+.hero h1{margin-top:0;font-size:clamp(44px,4.8vw,72px);line-height:.98;max-width:8.6ch;position:relative;z-index:2}
+.hero .who,.hero .how{max-width:27ch}
+.dial{position:absolute;right:max(24px,1.5vw);bottom:0;width:min(900px,62vw);max-width:none;margin:0;z-index:1}
+.dkey{justify-content:center;margin-top:-8px}
+@media (max-width:1023px){
+  .hero{min-height:0;padding-bottom:20px}
+  .hcopy{padding-top:32px;max-width:none}
+  .hero h1{font-size:clamp(40px,11vw,64px)}
+  .dial{position:relative;right:auto;bottom:auto;width:84%;margin:12px auto 0;left:-1%;z-index:1}
+  .dkey{justify-content:center;padding:0;margin-top:0}
+}
+@media (max-width:759px){
+  .btn.small,.foot-back{min-height:44px}
+  .who-switch button{min-height:44px}
+  .tabs button{min-height:44px}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-copy="drive.skip">Skip to the content</a>
 <header class="top">
-  <div class="wrap">
-    <a class="btn small" href="index.html" aria-label="Back to Rayane's bench" data-copy-aria="drive.back">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.bench">Bench</span></a>
-    <nav aria-label="Sections"><a href="#briefing" data-copy="drive.nav.briefing">Briefing</a><a href="#answering" data-copy="drive.nav.answering">Answering</a><a href="#topics" data-copy="drive.nav.topics">Topics</a><a href="#certificate" data-copy="drive.nav.certificate">Certificate</a><a href="#sheet" data-copy="drive.nav.sheet">Your test</a></nav>
-  </div>
+  <a class="brand" href="#top" aria-label="Drive, top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0C0C0C"/><path d="M11 10h15l-5 12H6z" fill="#E10600"/></svg><span data-copy="drive.hero.name">Drive</span></a>
+  <nav aria-label="Sections"><a href="#briefing" data-copy="drive.nav.briefing">Briefing</a><a href="#answering" data-copy="drive.nav.answering">Answering</a><a href="#topics" data-copy="drive.nav.topics">Topics</a><a href="#certificate" data-copy="drive.nav.certificate">Certificate</a><a href="#sheet" data-copy="drive.nav.sheet">Your test</a></nav>
+  <a class="portlink" href="index.html#drive" data-copy="drive.portfolio" data-copy-aria="drive.portfolioAria">Rayane El Metni</a>
   <svg class="seam" viewBox="0 0 1600 4" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="2" x2="1600" y2="2"/></svg>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hcopy">
-      <p class="lock"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0C0C0C"/><path d="M11 10h15l-5 12H6z" fill="#E10600"/></svg><span data-copy="drive.hero.name">Drive</span></p>
       <h1 data-copy="drive.hero.what">A knowledge test you read like an instrument cluster.</h1>
       <p class="who" data-copy="drive.hero.who"></p>
       <p class="how" data-copy="drive.hero.how"></p>
@@ -368,7 +409,7 @@ footer{margin-top:128px;border-top:1px solid var(--line)}
 
 <footer>
   <div class="wrap foot">
-    <a class="btn small" href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.benchBack">Back to the bench</span></a>
+    <a class="btn small foot-back" href="index.html#drive"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.benchBack">Back to the bench</span></a>
     <p data-copy="drive.invented"></p>
     <p data-copy="drive.footer">Designed and built by Rayane El Metni.</p>
   </div>
@@ -386,7 +427,10 @@ var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {
 var r1 = function(n){ return Math.round(n * 10) / 10; };
 
 /* ---------- copy: every word comes from copy-drive.js ---------- */
-function cget(p){ return p.split(".").reduce(function(o, k){ return o == null ? o : o[k]; }, COPY); }
+var TOUCH = matchMedia("(hover:none)").matches;
+function look(p){ return p.split(".").reduce(function(o, k){ return o == null ? o : o[k]; }, COPY); }
+/* a line with a "...Touch" twin in the copy file shows the twin on a device without hover */
+function cget(p){ var t = TOUCH ? look(p + "Touch") : null; return t == null ? look(p) : t; }
 $$("[data-copy]").forEach(function(el){ var v = cget(el.dataset.copy); if (typeof v === "string") el.textContent = v; });
 $$("[data-copy-aria]").forEach(function(el){ var v = cget(el.dataset.copyAria); if (typeof v === "string") el.setAttribute("aria-label", v); });
 if (C.title) { document.title = C.title; var md = $("meta[name=description]"); if (md) md.setAttribute("content", C.description); }
@@ -430,7 +474,7 @@ function gauge(svg, p, idp){
   var m1 = pol(A0 + SPAN * PASS, R - 10), m2 = pol(A0 + SPAN * PASS, R + 10);
   h += '<line x1="' + r1(m1[0]) + '" y1="' + r1(m1[1]) + '" x2="' + r1(m2[0]) + '" y2="' + r1(m2[1]) + '" stroke="url(#' + idp + 'chq)" stroke-width="8"/>';
   h += '<g class="needle-breathe" style="transform-origin:' + GX + 'px ' + GY + 'px"><g class="needle" style="transform-origin:' + GX + 'px ' + GY + 'px;transform:rotate(' + (A0 + SPAN * score) + 'deg)"><path d="M' + (GX - 2.6) + ' ' + (GY + 12) + 'L' + GX + ' ' + (GY - R + 20) + 'L' + (GX + 2.6) + ' ' + (GY + 12) + 'Z" fill="var(--red)"/></g></g><circle cx="' + GX + '" cy="' + GY + '" r="8" fill="var(--i)"/>';
-  h += '<text class="g-num" x="' + GX + '" y="' + (GY + 74) + '" text-anchor="middle"><tspan class="gnum">' + o.pct + '</tspan><tspan class="g-unit" dx="3">%</tspan></text>';
+  h += '<text class="g-num" x="' + GX + '" y="' + (GY + 74) + '" text-anchor="middle"><tspan class="gnum">' + o.pct + '</tspan><tspan class="g-unit">%</tspan></text>';
   h += '<text class="g-lab" x="' + GX + '" y="' + (GY + 98) + '" text-anchor="middle">' + esc(C.gauge.overall) + '</text>';
   h += '<text class="g-lab" x="' + GX + '" y="' + (GY + 118) + '" text-anchor="middle" fill="var(--i3)">' + esc(C.gauge.passMark) + '</text>';
   svg.innerHTML = h;
@@ -462,12 +506,12 @@ heroRun();
 var B = C.briefing;
 $("#cells").innerHTML = B.cells.map(function(c, i){
   var word = !/^[≈≥\d]/.test(c.v);
-  return '<div class="cell"><p class="mono"><b>0' + (i + 1) + '</b>' + esc(c.k) + '</p><span class="v' + (word ? " w" : "") + '">' + esc(c.v) + (c.u ? '<small>' + esc(c.u) + '</small>' : "") + '</span></div>';
+  return '<div class="cell"><p class="mono"><b>0' + (i + 1) + '</b>' + esc(c.k) + '</p><span class="v' + (word ? " w" : "") + '">' + esc(c.v) + (c.u ? '<small' + (c.u === "%" ? ' class="pc"' : "") + '>' + esc(c.u) + '</small>' : "") + '</span></div>';
 }).join("");
 $("#btopics").innerHTML = C.topics.map(function(t, i){ return '<li><span class="mono">0' + (i + 1) + '</span><span>' + esc(t) + '</span><span class="cnt">' + esc(B.counts[i]) + '</span></li>'; }).join("");
 
 /* ---------- answering: three invented questions, one click to submit ---------- */
-var A = C.answering, qi = 0, pick = -1, done = false, LET = ["A", "B", "C", "D"];
+var A = C.answering, qi = 0, pick = -1, done = false, marks = [], LET = ["A", "B", "C", "D"];
 var ARROW = '<svg class="arr" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg>';
 function renderQ(){
   var q = A.questions[qi]; pick = -1; done = false;
@@ -481,7 +525,7 @@ function renderQ(){
     '<div class="qfoot"><button class="btn red" type="button" id="qGo" disabled><span>' + esc(A.submit) + '</span>' + ARROW + '</button></div>';
 }
 function submit(){
-  var q = A.questions[qi], good = pick === q.correct; done = true;
+  var q = A.questions[qi], good = pick === q.correct; done = true; marks[qi] = good;
   $$(".opt", $("#qbody")).forEach(function(b, k){
     b.disabled = true; b.classList.remove("sel");
     if (k === q.correct) { b.classList.add("ok"); $(".k", b).innerHTML = TICK; }
@@ -494,7 +538,18 @@ function submit(){
   $("span", go).textContent = last ? A.finish : A.next;
   go.focus({ preventScroll: true });
 }
+/* the visitor's own result, over the questions they answered, in the look of the topics board */
+function renderResult(){
+  var n = marks.length, right = marks.filter(Boolean).length, p = Math.round(right / n * 100), ok = right / n >= PASS;
+  $("#qbody").innerHTML = '<div class="qres"><p class="mono" id="qRes" tabindex="-1">' + esc(A.yours) + '</p>' +
+    '<div class="overall"><p class="num">' + p + '<small>%</small></p><div class="bar"><i class="' + (ok ? "" : "low") + '" style="width:' + p + '%"></i><span class="m80"></span></div><div>' + tag(ok) + '</div></div>' +
+    '<div class="stats"><div><p class="mono">' + esc(A.answered) + '</p><b>' + n + '</b></div><div><p class="mono">' + esc(A.right) + '</p><b>' + right + '<small>' + esc(A.progress) + '</small>' + n + '</b></div></div>' +
+    '<div class="tsubs">' + A.questions.map(function(q, i){ return '<span class="tsub' + (marks[i] ? "" : " x") + '"><b>' + (marks[i] ? TICK : CROSS) + '</b>' + esc(q.sub) + '</span>'; }).join("") + '</div>' +
+    '<div class="qfoot"><button class="btn red" type="button" id="qAgain"><span>' + esc(A.restart) + '</span>' + ARROW + '</button></div></div>';
+  $("#qRes").focus({ preventScroll: true });
+}
 $("#qbody").addEventListener("click", function(e){
+  if (e.target.closest("#qAgain")) { qi = 0; marks = []; renderQ(); var a = $(".opt", $("#qbody")); if (a) a.focus({ preventScroll: true }); return; }
   var o = e.target.closest(".opt");
   if (o && !done) {
     pick = +o.dataset.k;
@@ -503,7 +558,7 @@ $("#qbody").addEventListener("click", function(e){
   }
   if (e.target.closest("#qGo")) {
     if (!done) return submit();
-    if (qi === A.questions.length - 1) { qi = 0; renderQ(); var t = $("#topics"); if (t) t.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); return; }
+    if (qi === A.questions.length - 1) return renderResult();
     qi++; renderQ(); var f = $(".opt", $("#qbody")); if (f) f.focus({ preventScroll: true });
   }
 });
@@ -515,10 +570,10 @@ renderQ();
 /* ---------- topics: two candidates, the same 84 %, one weak topic ---------- */
 var T = C.topicsScene, who = 0, openRow = -1;
 $("#whoSwitch").innerHTML = T.people.map(function(n, i){ return '<button type="button" aria-pressed="' + (i === 0) + '" data-p="' + i + '">' + esc(n) + '</button>'; }).join("");
-function tag(p){ return passes(p) ? '<span class="vtag">' + FLAG + esc(T.passed) + '</span>' : '<span class="vtag almost"><span class="dot" style="width:9px;height:9px;border-radius:50%;background:var(--red)"></span>' + esc(T.almost) + '</span>'; }
+function tag(ok){ return ok ? '<span class="vtag">' + FLAG + esc(T.passed) + '</span>' : '<span class="vtag almost"><span class="dot" style="width:9px;height:9px;border-radius:50%;background:var(--red)"></span>' + esc(T.almost) + '</span>'; }
 function renderT(first){
   var o = overall(who), good = [], work = [];
-  var h = '<div class="overall"><p class="num">' + o.pct + '<small>%</small></p><div class="bar"><i style="width:' + (first ? 0 : o.pct) + '%" data-w="' + o.pct + '"></i><span class="m80"></span></div><div>' + tag(who) + '</div></div>';
+  var h = '<div class="overall"><p class="num">' + o.pct + '<small>%</small></p><div class="bar"><i style="width:' + (first ? 0 : o.pct) + '%" data-w="' + o.pct + '"></i><span class="m80"></span></div><div>' + tag(passes(who)) + '</div></div>';
   COUNTS.forEach(function(n, t){
     var pc = pct(who, t), ok = pc >= 80;
     PEOPLE[who].subs[t].forEach(function(s, j){ (s ? good : work).push(T.subs[t][j]); });
@@ -550,6 +605,7 @@ $("#tboard").addEventListener("click", function(e){
 /* ---------- certificate: the speedometer flips to the stitched certificate ---------- */
 var K = C.cert;
 gauge($("#certGauge"), 0, "c");
+$("#certGauge").setAttribute("viewBox", "-32 -24 464 386");  /* room for the topic names inside the card */
 $("#certFace").innerHTML =
   '<defs><mask id="certM"><rect width="360" height="300" fill="#000"/><rect id="certSew" x="12" y="12" width="336" height="276" rx="3" fill="none" stroke="#fff" stroke-width="8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></mask></defs>' +
   '<rect class="c-sew" x="12" y="12" width="336" height="276" rx="3" mask="url(#certM)"/>' +

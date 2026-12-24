@@ -1,10 +1,13 @@
-/* Literacy glossary page copy (9 Nov 2026). Loads after copy.js. Every term, sense, deck and figure is invented or a generic public term. */
+/* Literacy glossary page copy. Loads after copy.js. A key ending in Touch replaces its twin on devices without hover. Every term, sense, deck and figure is invented or a generic public term. */
 window.COPY = window.COPY || {};
 Object.assign(window.COPY, {
   glossaryPage: {
     title: "Literacy glossary",
     description: "Literacy glossary: a business-technology lexicon you read like a printed dictionary, filed by architecture layer.",
     back: "Back to Rayane's bench",
+    portfolio: "Rayane El Metni",
+    portfolioAria: "Back to the portfolio, Rayane El Metni",
+    skip: "Skip to the content",
     nav: { layers: "Layers", lookup: "Look up", senses: "Senses", links: "Links", team: "For the team" },
     name: "Literacy glossary",
     intro: [
@@ -59,14 +62,15 @@ Object.assign(window.COPY, {
       label: "A page of the glossary: thumb tabs on the right edge page through the layers, and the entry turns to that layer's word"
     },
     layersScene: {
-      title: "Terms are filed by architecture layer, so a reader opens the right shelf first",
-      lede: "Five layers run from Applications down to Infrastructure. A tab on the page edge jumps to one; the running head always names where you are.",
+      title: "Every term is filed under one of five architecture layers",
+      lede: "They run from Applications down to Infrastructure. Each tab jumps to one; the running head always names where you are.",
       label: "One layer of the glossary with its terms; the tabs on the right switch layer",
       count: " terms"
     },
     lookup: {
       title: "Search finds a term by its name, its abbreviation or any other name people use for it",
       lede: "Press / and type. “k8s” finds Kubernetes and “two-step” finds multi-factor authentication; filters narrow the page to one layer.",
+      ledeTouch: "Type in the box. “k8s” finds Kubernetes and “two-step” finds multi-factor authentication; filters narrow the page to one layer.",
       placeholder: "Search terms",
       all: "All layers",
       none: "No term matches. Try another name for it.",
@@ -75,30 +79,33 @@ Object.assign(window.COPY, {
     },
     senses: {
       title: "Every entry answers in one sentence first, then says what the term means in this work",
-      lede: "Sense 1 is the largest text in the entry. Sense 2 ties the term to the decks it appears in, and the technical definition stays folded until someone opens it.",
+      lede: "Sense 1 is the plain answer and sense 2 is how the programme uses the term. The decks it appears in are listed with the entry, and the technical definition folds away.",
       label: "The entry for Kubernetes with its three senses and the decks where it appears"
     },
     links: {
       title: "A term named inside a definition links to its own entry, and Back returns to the same spot",
-      lede: "The first mention in each entry is underlined. The jump marks the target with a short wash, so the eye lands on the right word.",
+      lede: "The first mention in each entry is underlined. Follow it, and the entry you land on is highlighted for a moment.",
       back: "Back",
       label: "Two entries of the glossary; the underlined word jumps to its own entry"
     },
     team: {
       title: "The team fills the glossary from any Excel sheet and sends readers a single file",
       lede: "Import finds the term column on its own and brings every row in at once, with Undo. Export writes a reader copy without any edit controls.",
-      cols: ["Term", "Stands for", "Layer", "In short"],
+      cols: ["Term", "Stands for", "Layer"],
       sheetName: "terms.xlsx",
       file: "Glossary.html",
       fileNote: "Reader copy",
       imported: "rows in",
       undo: "Undo",
+      undone: "rows taken out",
+      redo: "Bring them back",
       replay: "Replay the import",
       label: "Rows of an Excel sheet become entries of the glossary, then one reader file"
     },
     layout: {
       title: "The team decides how an entry reads by dragging its parts into order",
-      lede: "Ten ready layouts or your own: every column of the sheet becomes a part, and the page changes as you drag. Arrow keys move a part too.",
+      lede: "Drag a part and the entry beside it changes with it. The arrow keys move a part too.",
+      ledeTouch: "Drag a part and the entry changes with it.",
       inShort: "In short",
       handle: "Drag to reorder, or use the arrow keys: ",
       moved: " moved to place ",

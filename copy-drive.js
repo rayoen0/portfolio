@@ -1,28 +1,31 @@
-/* Drive page copy (9 Nov 2026). Loads after copy.js. Every question, topic, name, score and date here is invented. */
+/* Drive page copy. Loads after copy.js. A key ending in Touch replaces its twin on devices without hover. Every question, topic, name, score and date here is invented. */
 window.COPY = window.COPY || {};
 Object.assign(window.COPY, {
   drive: {
     title: "Drive",
-    description: "Drive: a multiple-choice knowledge test you read like a car's instrument cluster. Every topic has to cross the 80 % mark.",
+    description: "Drive: a multiple-choice knowledge test you read like a car's instrument cluster. Every topic has to cross the 80% mark.",
     back: "Back to Rayane's bench",
+    portfolio: "Rayane El Metni",
+    portfolioAria: "Back to the portfolio, Rayane El Metni",
+    skip: "Skip to the content",
     nav: { briefing: "Briefing", answering: "Answering", topics: "Topics", certificate: "Certificate", sheet: "Your test" },
 
     hero: {
       name: "Drive",
       what: "A knowledge test you read like an instrument cluster.",
       who: "For teams who want to know what people know before training.",
-      how: "One multiple-choice run covers every topic, and you pass when each topic reaches 80 %.",
+      how: "One multiple-choice run covers every topic, and you pass when each topic reaches 80%.",
       facts: ["≈ 30 min", "25 questions", "3 topics"],
       open: "Open Drive",
       gaugeLabel: "A speedometer sweeps through its full range and settles at 84 percent overall, past the chequered pass mark at 80. The outer ring holds one tick per question, grouped by topic: Data, Cloud and Security."
     },
 
-    gauge: { overall: "Overall", passMark: "Pass mark 80 %", key: ["Overall score", "One tick per question"] },
+    gauge: { overall: "Overall", passMark: "Pass mark 80%", key: ["Overall score", "One tick per question"] },
     topics: ["Data", "Cloud", "Security"],
 
     briefing: {
       title: "The briefing card shows the length, the pass mark and every topic before the first question",
-      lede: "Six readings on one stitched card, so nobody starts without knowing what the run asks of them.",
+      lede: "The card also says that answers are final and that there is no time limit.",
       kicker: "Data and cloud basics",
       head: "Before you begin",
       cells: [
@@ -41,11 +44,13 @@ Object.assign(window.COPY, {
 
     answering: {
       title: "One click submits, and a wrong pick shows the right answer and the reason straight away",
+      titleTouch: "One tap submits, and a wrong pick shows the right answer and the reason straight away",
       lede: "Green marks the right option, red marks your pick, and the explanation comes from the test itself. Pick an answer to try it.",
       quiz: "Data and cloud basics",
       submit: "Submit", next: "Next", finish: "See result", restart: "Start again",
       right: "Correct", wrong: "Not quite", why: "Why",
       progress: "of",
+      yours: "Your result", answered: "Questions answered",
       questions: [
         {
           sub: "Service models", n: 7,
@@ -72,17 +77,17 @@ Object.assign(window.COPY, {
     },
 
     topicsScene: {
-      title: "Each topic is read against the 80 % line, so a strong overall score cannot hide a weak topic",
-      lede: "Both candidates answer 21 of 25 questions right. One passes; the other is Almost there because Cloud stops at 63 %.",
+      title: "One topic below 80% fails the test, even when the overall score is strong",
+      lede: "Both candidates answer 21 of 25 questions right. One passes; the other is Almost there because Cloud stops at 63%.",
       switchLabel: "Show the result of",
       people: ["Candidate A", "Candidate B"],
       overall: "Overall",
-      mark: "≥ 80 %",
+      mark: "≥ 80%",
       passed: "Passed",
       almost: "Almost there",
       open: "Open the subtopics of",
       goodAt: "Good at",
-      workOn: "Almost there",
+      workOn: "To work on",
       subs: [
         ["Data models", "Data quality", "Reporting"],
         ["Service models", "Cost", "Storage"],
@@ -116,7 +121,7 @@ Object.assign(window.COPY, {
         ["dc-09", "Security", "Phishing", "An email asks you to confirm your password through a link.", "Reply", "Fake password", "Report it", "Forward it", "C"],
         ["dc-10", "Cloud", "Cost", "Which line on a cloud bill grows with stored data?", "Compute hours", "Storage", "Licences", "Support", "B"]
       ],
-      settings: [["Title", "Data and cloud basics"], ["Pass mark", "80 %"], ["Pass rule", "≥, on every topic"], ["Questions per subtopic", "All"], ["Shuffle questions", "No"]],
+      settings: [["Title", "Data and cloud basics"], ["Pass mark", "80%"], ["Pass rule", "≥, on every topic"], ["Questions per subtopic", "All"], ["Shuffle questions", "No"]],
       texts: [["home.start", "Start"], ["q.submit", "Submit"], ["result.pass", "Passed"], ["result.almost", "Almost there"]],
       keyCol: "Key", textCol: "Text", settingCol: "Setting", valueCol: "Value"
     },

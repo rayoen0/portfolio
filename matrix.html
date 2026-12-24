@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F9F9F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0D0D" media="(prefers-color-scheme: dark)">
 <title>Prioritisation matrix</title>
 <meta name="description" content="Prioritisation matrix: a workshop tool that turns a long list of ideas into a scored matrix, a shortlist and a roadmap.">
 <link rel="icon" href="matrix-favicon.svg" type="image/svg+xml">
@@ -15,9 +17,9 @@
    #2A78D6 as the one accent, group hues from its palette. System sans, as in the tool. Light and dark follow the system. */
 :root{
   color-scheme:light dark;
-  --g:#f9f9f7;--surf:#fcfcfb;--surf2:#f2f2ee;--i:#0b0b0b;--i2:#52514e;--mute:#898781;--grid:#e1e0d9;--axis:#c3c2b7;
+  --g:#f9f9f7;--surf:#fcfcfb;--surf2:#f2f2ee;--i:#0b0b0b;--i2:#52514e;--mute:#6b6a64;--grid:#e1e0d9;--axis:#c3c2b7;
   --acc:#2a78d6;--acc-ink:#fff;--bad:#d03b3b;--toast:#111;--toast-ink:#fff;
-  --c0:#2a78d6;--c1:#eb6834;--c2:#1baf7a;
+  --c0:#2a78d6;--c1:#eb6834;--c2:#1baf7a;--acc-d:#1f66c2;
   --t0:#e8f0fa;--t1:#fcebe2;--t2:#e3f5ee;
   --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,monospace;
@@ -83,7 +85,9 @@ b,strong{font-weight:600}
 .win-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--grid)}
 .win-bar .sp{margin-right:auto}
 .win-bar .rp{min-height:30px;width:32px;padding:0;color:var(--i2)}
-.stage{position:relative}
+.stage{position:relative;display:grid;align-items:start}
+.stage>*{grid-area:1/1;min-width:0}
+.off{visibility:hidden}
 .stage svg.mx{display:block;width:100%;height:auto}
 .stage .board{padding:12px}
 @media (max-width:979px){
@@ -114,14 +118,18 @@ svg.mx .dot.grab{cursor:grab}
 svg.mx .dot.grab:active{cursor:grabbing}
 svg.mx .dot:focus-visible .b{stroke:var(--acc);stroke-width:3}
 svg.mx .dot.pick{cursor:pointer}
-svg.mx{touch-action:manipulation}
-#smx{touch-action:none}
+svg.mx{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+svg.mx .hit{fill:transparent;pointer-events:all}
+#smx .dot,#mmx .dot{touch-action:none}
+svg.mx .draft{pointer-events:none}
+/* no free side left: the name keeps a clear edge where an arrow passes behind it */
+svg.mx .lbl.over{paint-order:stroke;stroke:var(--surf);stroke-width:8px;stroke-linejoin:round}
+.slide svg.mx .lbl.over{stroke:#fff}
 
 /* sections: one scene per step of the workshop */
 .step{position:relative;z-index:1;padding:88px 0}
 .step + .step{border-top:1px solid var(--grid)}
 .step .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
-.sec-h .n{display:block;font:600 13px/1 var(--sans);color:var(--acc);margin-bottom:14px;font-variant-numeric:tabular-nums}
 .sec-h h2{font:650 clamp(24px,2.3vw,32px)/1.18 var(--sans);letter-spacing:-.02em;max-width:24ch}
 .sec-h .lede{margin-top:14px;color:var(--i2);font-size:16px;line-height:1.55;max-width:44ch}
 .sec-h .hint{margin-top:18px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
@@ -149,6 +157,7 @@ svg.mx{touch-action:manipulation}
 .sheet .num{text-align:right;color:var(--i2)}
 .sheet .num.u{color:var(--mute);font-style:italic;font-size:12px}
 .sheet .it{padding-left:27px}
+.sheet .more{padding-left:27px;color:var(--mute)}
 .collect-actions{grid-column:1;display:flex;justify-content:flex-start}
 .toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,8px);background:var(--toast);color:var(--toast-ink);font-size:13px;padding:10px 14px;border-radius:8px;white-space:nowrap;transition:transform .3s var(--out)}
 .js .collect .row.it,.js .collect .row.gr{transform:translateX(-10px);transition:transform .4s var(--out),background-color .6s}
@@ -210,22 +219,39 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
   .js .collect .row.it,.js .collect .row.gr,.js .board .card,.js .files li{opacity:1;transform:none}
   .toast{opacity:1;transform:translate(-50%,0)}
 }
+
+@media (prefers-color-scheme:dark){:root{--acc-d:#256bc8}}
+.btn.primary{background:var(--acc-d);border-color:var(--acc-d);color:#fff}
+.entering .lockup>h1{animation:none;opacity:1;transform:none;filter:none}
+/* ---- the matrix's own strip ---- */
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--i);color:var(--g);padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;font:600 14px/1 var(--sans);text-decoration:none;border-radius:8px}
+.skip:focus{top:6px}
+main:focus{outline:none}
+.top{position:relative;display:flex;align-items:center;gap:2px;height:46px;padding:0 max(16px,var(--gut));border-bottom:1px solid var(--grid);background:color-mix(in srgb,var(--g) 86%,transparent)}
+.brand-m{display:inline-flex;align-items:center;gap:9px;height:44px;margin-right:18px;font:650 15px/1 var(--sans);letter-spacing:-.01em;text-decoration:none}
+.brand-m svg{width:22px;height:22px}
+.top nav{margin-left:0}
+.top nav a{min-height:44px;padding:0 11px;border-radius:0;font:500 13px/1 var(--mono)}
+.top .portlink{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 0 0 12px;font:600 13px/1 var(--sans);color:var(--i);text-decoration:none;border-bottom:0}
+.top .portlink::before{content:"";width:6px;height:6px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:8px}
+@media (max-width:759px){.top nav{display:none}}
+@media (min-width:760px) and (max-width:979px){.top nav a:nth-child(n+5){display:none}}
+.bggrid{top:46px}
+@media (max-width:759px){.btn.small,.foot-back,.seg button,.win-bar .rp{min-height:44px}.win-bar .rp{width:44px}}
+@media (max-width:759px){.seg button{min-width:44px}.btn{min-height:44px}}
 </style>
 </head>
 <body>
 <div class="bggrid" aria-hidden="true"></div>
 
+<a class="skip" href="#main" data-copy="matrixPage.skip">Skip to the content</a>
 <header class="top">
-  <div class="wrap">
-    <a class="btn small" href="index.html" aria-label="Back to Rayane's bench" data-copy-aria="matrixPage.back">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.bench">Bench</span></a>
-    <nav aria-label="Sections">
-      <a href="#collect" data-copy="matrixPage.nav.collect">Collect</a><a href="#score" data-copy="matrixPage.nav.score">Score</a><a href="#matrix" data-copy="matrixPage.nav.matrix">Matrix</a><a href="#shortlist" data-copy="matrixPage.nav.shortlist">Shortlist</a><a href="#roadmap" data-copy="matrixPage.nav.roadmap">Roadmap</a><a href="#export" data-copy="matrixPage.nav.export">Export</a>
-    </nav>
-  </div>
+  <a class="brand-m" href="#top" aria-label="Prioritisation matrix, top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="none" stroke="var(--mute)" stroke-width="1.8"/><path d="M16 2v28M2 16h28" stroke="var(--axis)" stroke-width="1.4"/><circle cx="23" cy="9" r="3.4" fill="#EB6834"/><circle cx="9" cy="22.5" r="3" fill="#2A78D6"/></svg><span data-copy="matrixPage.app.name">Prioritisation matrix</span></a>
+  <nav aria-label="Sections"><a href="#collect" data-copy="matrixPage.nav.collect">Collect</a><a href="#score" data-copy="matrixPage.nav.score">Score</a><a href="#matrix" data-copy="matrixPage.nav.matrix">Matrix</a><a href="#shortlist" data-copy="matrixPage.nav.shortlist">Shortlist</a><a href="#roadmap" data-copy="matrixPage.nav.roadmap">Roadmap</a><a href="#export" data-copy="matrixPage.nav.export">Export</a></nav>
+  <a class="portlink" href="index.html#matrix" data-copy="matrixPage.portfolio" data-copy-aria="matrixPage.portfolioAria">Rayane El Metni</a>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="hero" id="top">
   <div class="wrap">
     <div class="lockup">
@@ -240,7 +266,7 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.8h6.5L13 5.3V14.2H3z"/><path d="M9.5 1.8v3.5H13"/></svg><span data-copy="matrixPage.facts.1">Excel in, PowerPoint out</span></li>
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg><span data-copy="matrixPage.facts.2"></span></li>
       </ul>
-      <p class="golive"><a class="btn primary" href="https://rayoen0.github.io/prioritization-matrix/" rel="noopener"><span data-copy="matrixPage.live">Open the live tool</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg></a></p>
+      <p class="golive"><a class="btn primary" href="https://rayoen0.github.io/prioritization-matrix/" target="_blank" rel="noopener"><span data-copy="matrixPage.live">Open the live tool</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg></a></p>
     </div>
     <div class="win" id="hwin">
       <div class="win-bar">
@@ -250,7 +276,7 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
       </div>
       <div class="stage">
         <svg class="mx" id="hmx" viewBox="0 0 720 440" role="img" aria-label="" data-copy-aria="matrixPage.app.stageLabel"></svg>
-        <div class="board" id="hboard" hidden></div>
+        <div class="board off" id="hboard"></div>
       </div>
     </div>
   </div>
@@ -258,7 +284,7 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
 
 <section class="step" id="collect" aria-labelledby="h-collect">
   <div class="wrap">
-    <div class="sec-h"><span class="n">1</span><h2 id="h-collect" data-copy="matrixPage.collect.title"></h2><p class="lede" data-copy="matrixPage.collect.lede"></p></div>
+    <div class="sec-h"><h2 id="h-collect" data-copy="matrixPage.collect.title"></h2><p class="lede" data-copy="matrixPage.collect.lede"></p></div>
     <div class="frame" role="group" aria-label="" data-copy-aria="matrixPage.collect.label">
       <div class="collect">
         <div><p class="plabel" data-copy="matrixPage.collect.pasteLabel"></p><div class="paste" id="paste"></div></div>
@@ -273,7 +299,7 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
 
 <section class="step" id="score" aria-labelledby="h-score">
   <div class="wrap">
-    <div class="sec-h"><span class="n">2</span><h2 id="h-score" data-copy="matrixPage.score.title"></h2><p class="lede" data-copy="matrixPage.score.lede"></p>
+    <div class="sec-h"><h2 id="h-score" data-copy="matrixPage.score.title"></h2><p class="lede" data-copy="matrixPage.score.lede"></p>
       <p class="hint"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M8 1.5L6 3.5M8 1.5l2 2M8 14.5l-2-2M8 14.5l2-2M1.5 8l2-2M1.5 8l2 2M14.5 8l-2-2M14.5 8l-2 2"/></svg><span data-copy="matrixPage.score.hint"></span></p>
       <p class="readout" id="sreadout" aria-live="polite"></p>
     </div>
@@ -283,7 +309,7 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
 
 <section class="step" id="matrix" aria-labelledby="h-matrix">
   <div class="wrap">
-    <div class="sec-h"><span class="n">3</span><h2 id="h-matrix" data-copy="matrixPage.matrix.title"></h2><p class="lede" data-copy="matrixPage.matrix.lede"></p>
+    <div class="sec-h"><h2 id="h-matrix" data-copy="matrixPage.matrix.title"></h2><p class="lede" data-copy="matrixPage.matrix.lede"></p>
       <p class="hint"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="4" r="2"/><path d="M5.5 10.5l5-5"/></svg><span data-copy="matrixPage.matrix.hint"></span></p>
       <p class="readout" id="mreadout" aria-live="polite"></p>
     </div>
@@ -293,7 +319,7 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
 
 <section class="step" id="shortlist" aria-labelledby="h-short">
   <div class="wrap">
-    <div class="sec-h"><span class="n">4</span><h2 id="h-short" data-copy="matrixPage.shortlist.title"></h2><p class="lede" data-copy="matrixPage.shortlist.lede"></p>
+    <div class="sec-h"><h2 id="h-short" data-copy="matrixPage.shortlist.title"></h2><p class="lede" data-copy="matrixPage.shortlist.lede"></p>
       <div class="tools"><button class="btn small" type="button" id="focusbtn" aria-pressed="false" data-copy="matrixPage.shortlist.focus"></button><span class="count" id="scount" aria-live="polite"></span></div>
       <p class="hint"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.6" fill="currentColor"/><circle cx="8" cy="8" r="5.6"/></svg><span data-copy="matrixPage.shortlist.hint"></span></p>
     </div>
@@ -303,17 +329,17 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
 
 <section class="step" id="roadmap" aria-labelledby="h-road">
   <div class="wrap">
-    <div class="sec-h"><span class="n">5</span><h2 id="h-road" data-copy="matrixPage.roadmap.title"></h2><p class="lede" data-copy="matrixPage.roadmap.lede"></p></div>
+    <div class="sec-h"><h2 id="h-road" data-copy="matrixPage.roadmap.title"></h2><p class="lede" data-copy="matrixPage.roadmap.lede"></p></div>
     <div class="frame" role="group" aria-label="" data-copy-aria="matrixPage.roadmap.label" style="padding:16px">
       <div class="board" id="rboard"></div>
-      <p class="legend"><svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><path d="M1 5h28" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M27 1.5l5 3.5-5 3.5z" fill="var(--bad)"/></svg><span data-copy="matrixPage.roadmap.legend"></span></p>
+      <p class="legend" id="rlegend"><svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><path d="M1 5h28" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M27 1.5l5 3.5-5 3.5z" fill="var(--bad)"/></svg><span data-copy="matrixPage.roadmap.legend"></span></p>
     </div>
   </div>
 </section>
 
 <section class="step" id="export" aria-labelledby="h-exp">
   <div class="wrap">
-    <div class="sec-h"><span class="n">6</span><h2 id="h-exp" data-copy="matrixPage.export.title"></h2><p class="lede" data-copy="matrixPage.export.lede"></p></div>
+    <div class="sec-h"><h2 id="h-exp" data-copy="matrixPage.export.title"></h2><p class="lede" data-copy="matrixPage.export.lede"></p></div>
     <div class="frame" role="group" aria-label="" data-copy-aria="matrixPage.export.label">
       <div class="exp">
         <div class="slide"><p data-copy="matrixPage.export.slideTitle"></p><svg class="mx" id="xmx" viewBox="0 0 720 360" aria-hidden="true"></svg></div>
@@ -326,7 +352,7 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
 
 <footer>
   <div class="wrap foot">
-    <a class="btn small" href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.benchBack">Back to the bench</span></a>
+    <a class="btn small foot-back" href="index.html#matrix"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.benchBack">Back to the bench</span></a>
     <p data-copy="matrixPage.invented">Every idea, score and roadmap item on this page is invented.</p>
     <p data-copy="matrixPage.footer">Designed and built by Rayane El Metni.</p>
   </div>
@@ -335,7 +361,10 @@ footer{border-top:1px solid var(--grid);position:relative;z-index:1}
 <script>
 (function(){
 var C = window.COPY || {}, P = C.matrixPage;
-function cget(path){ return path.split('.').reduce(function(o, k){ return o == null ? o : o[k]; }, C); }
+var TOUCH = matchMedia('(hover:none)').matches;
+function look(path){ return path.split('.').reduce(function(o, k){ return o == null ? o : o[k]; }, C); }
+/* a line with a "...Touch" twin in the copy file shows the twin on a device without hover */
+function cget(path){ var t = TOUCH ? look(path + 'Touch') : null; return t == null ? look(path) : t; }
 function $(id){ return document.getElementById(id); }
 function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function fmt(s, o){ return s.replace(/\{(\w+)\}/g, function(m, k){ return o[k]; }); }
@@ -347,100 +376,199 @@ var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* The ideas (invented): group, feasibility, value, size, shortlisted */
 var IDEAS = [
-  [0, 8.4, 7.2, 2, 1], [0, 6.8, 3.8, 1, 0], [0, 3.0, 6.8, 2, 1], [1, 2.2, 8.2, 3, 1], [1, 5.6, 6.2, 2, 1], [1, 0.8, 6.4, 3, 0],
+  [0, 8.4, 7.2, 2, 1], [0, 6.8, 3.8, 1, 0], [0, 3.0, 6.8, 2, 1], [1, 2.2, 8.2, 3, 1], [1, 5.6, 6.2, 2, 1], [1, 0.8, 7.8, 3, 0],
   [1, 1.6, 1.6, 1, 0], [2, 9.2, 5.2, 1, 1], [2, 7.6, 2.4, 2, 1], [2, 4.0, 5.4, 2, 0], [2, 3.4, 2.8, 1, 0], [2, 6.6, 9.2, 2, 1]
 ].map(function(a, k){ return { k:k, name:P.ideas[k], g:a[0], x:a[1], y:a[2], size:a[3], short:!!a[4] }; });
-var LINKS = [[3, 4], [3, 5], [0, 7], [2, 9]];
 var R = [0, 6, 8.5, 11.5];
+function startPos(){ return IDEAS.map(function(d){ return { x:d.x, y:d.y }; }); }
+function startLinks(){ return [[3, 4], [3, 5], [0, 7], [2, 9]]; }
+function startShort(){ return IDEAS.map(function(d){ return d.short; }); }
+/* one workshop, shared by the score, matrix, shortlist and roadmap steps: a change in one shows in the others.
+   The first screen and the exported slide keep the starting example. */
+var LIVE = startPos(), LINKS = startLinks(), SH = startShort();
 function quad(x, y){ return y >= 5 ? (x >= 5 ? 'tr' : 'tl') : (x >= 5 ? 'br' : 'bl'); }
+var SMALL = matchMedia('(max-width:599px)'), COARSE = matchMedia('(any-pointer:coarse)').matches;
+
+function hitRect(a, b, pad){ return a.l < b.r + pad && b.l < a.r + pad && a.t < b.b + pad && b.t < a.b + pad; }
+function gap(a, x, y){ var dx = x - Math.max(a.l, Math.min(x, a.r)), dy = y - Math.max(a.t, Math.min(y, a.b)); return Math.sqrt(dx * dx + dy * dy); }
+function hitCircle(a, c){ return gap(a, c.x, c.y) < c.r; }
+function hitLine(a, s){
+  var t0 = 0, t1 = 1, dx = s[2] - s[0], dy = s[3] - s[1], p = [-dx, dx, -dy, dy], q = [s[0] - a.l + 2, a.r + 2 - s[0], s[1] - a.t + 2, a.b + 2 - s[1]];
+  for (var i = 0; i < 4; i++){
+    if (!p[i]){ if (q[i] < 0) return false; continue; }
+    var t = q[i] / p[i]; if (p[i] < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+    if (t0 > t1) return false;
+  }
+  return true;
+}
 
 /* One drawing of the tool's matrix, used by every scene */
 function Matrix(svg, o){
-  var W = 720, H = +svg.getAttribute('viewBox').split(' ')[3];
-  if (!o.fixed && matchMedia('(max-width:559px)').matches){ H += 200; svg.setAttribute('viewBox', '0 0 720 ' + H); }
-  var X0 = 74, X1 = 704, Y0 = 14, Y1 = o.tray ? H - 118 : H - 44, TY = H - 40;
-  var id = svg.id, h = '';
-  h += '<defs><marker id="' + id + 'ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1L9 5L0 9z" fill="context-stroke"/></marker></defs>';
-  var mx = (X0 + X1) / 2, my = (Y0 + Y1) / 2;
-  h += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" fill="none" stroke="var(--axis)"/>';
-  h += '<g stroke="var(--grid)">';
-  [.25, .75].forEach(function(f){ var x = X0 + f * (X1 - X0), y = Y0 + f * (Y1 - Y0); h += '<line x1="' + x + '" x2="' + x + '" y1="' + Y0 + '" y2="' + Y1 + '"/><line x1="' + X0 + '" x2="' + X1 + '" y1="' + y + '" y2="' + y + '"/>'; });
-  h += '</g><line x1="' + mx + '" x2="' + mx + '" y1="' + Y0 + '" y2="' + Y1 + '" stroke="var(--axis)"/><line x1="' + X0 + '" x2="' + X1 + '" y1="' + my + '" y2="' + my + '" stroke="var(--axis)"/>';
-  var Q = P.quadrants;
-  h += '<text class="q tx" data-fs="12" x="' + (X0 + 10) + '" y="' + (Y0 + 18) + '">' + esc(Q.tl) + '</text>';
-  h += '<text class="q tx" data-fs="12" x="' + (X1 - 10) + '" y="' + (Y0 + 18) + '" text-anchor="end">' + esc(Q.tr) + '</text>';
-  h += '<text class="q tx" data-fs="12" x="' + (X0 + 10) + '" y="' + (Y1 - 10) + '">' + esc(Q.bl) + '</text>';
-  h += '<text class="q tx" data-fs="12" x="' + (X1 - 10) + '" y="' + (Y1 - 10) + '" text-anchor="end">' + esc(Q.br) + '</text>';
-  h += '<text class="tx" data-fs="12" x="' + mx + '" y="' + (Y1 + 26) + '" text-anchor="middle" font-weight="600">' + esc(P.axes.x) + ' →</text>';
-  h += '<text class="tx" data-fs="11" x="' + X0 + '" y="' + (Y1 + 26) + '">' + esc(P.axes.low) + '</text><text class="tx" data-fs="11" x="' + X1 + '" y="' + (Y1 + 26) + '" text-anchor="end">' + esc(P.axes.high) + '</text>';
-  h += '<text class="tx" data-fs="12" font-weight="600" transform="translate(' + (X0 - 24) + ' ' + my + ') rotate(-90)" text-anchor="middle">' + esc(P.axes.y) + ' →</text>';
-  h += '<text class="tx" data-fs="11" x="' + (X0 - 10) + '" y="' + (Y0 + 10) + '" text-anchor="end">' + esc(P.axes.high) + '</text><text class="tx" data-fs="11" x="' + (X0 - 10) + '" y="' + Y1 + '" text-anchor="end">' + esc(P.axes.low) + '</text>';
-  if (o.tray){
-    h += '<rect x="' + X0 + '" y="' + (TY - 30) + '" width="' + (X1 - X0) + '" height="60" rx="8" fill="none" stroke="var(--axis)" stroke-dasharray="4 4"/>';
-    h += '<text class="tx q" data-fs="12" x="' + (X0 + 12) + '" y="' + (TY + 4) + '">' + esc(P.tray) + '</text>';
-  }
-  h += '<g class="links">';
-  (o.links ? LINKS : []).forEach(function(l, j){ h += '<path class="lnk" id="' + id + 'l' + j + '" marker-end="url(#' + id + 'ah)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>'; });
-  h += '</g>';
-  IDEAS.forEach(function(d){
-    var lf = d.x > 6.4;
-    h += '<g class="dot" id="' + id + 'd' + d.k + '" data-k="' + d.k + '"><circle class="ring" r="' + (R[d.size] + 6) + '"/><circle class="b" r="' + R[d.size] + '"/>' +
-      '<text class="lbl tx" data-fs="12.5" x="' + (lf ? -(R[d.size] + 9) : R[d.size] + 9) + '" y="4.5" text-anchor="' + (lf ? 'end' : 'start') + '">' + esc(d.name) + '</text></g>';
-  });
-  svg.innerHTML = h;
-  var M = { svg:svg, X0:X0, X1:X1, Y0:Y0, Y1:Y1, TY:TY, state:{} };
+  var id = svg.id, H0 = +svg.getAttribute('viewBox').split(' ')[3], X0 = 74, X1 = 704, Y0 = 14, Y1, TY, scale = 1;
+  var links = o.links || [], M = { svg:svg, X0:X0, X1:X1, Y0:Y0, state:o.state || startPos(), out:{}, must:{} };
+  M.build = function(){
+    var small = !o.fixed && SMALL.matches, named = small && o.trayLabels, H = H0 + (small ? 200 : 0), h = '';
+    M.small = small; M.named = named;
+    Y1 = M.Y1 = o.tray ? H - 118 : H - 44; TY = H - 40;
+    var top = TY - 30, tall = 60;
+    if (named){ H += 52; top = Y1 + 44; tall = 118; TY = top + 60; }
+    svg.setAttribute('viewBox', '0 0 720 ' + H);
+    h += '<defs><marker id="' + id + 'ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1L9 5L0 9z" fill="context-stroke"/></marker></defs>';
+    var mx = (X0 + X1) / 2, my = (Y0 + Y1) / 2;
+    h += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" fill="none" stroke="var(--axis)"/>';
+    h += '<g stroke="var(--grid)">';
+    [.25, .75].forEach(function(f){ var x = X0 + f * (X1 - X0), y = Y0 + f * (Y1 - Y0); h += '<line x1="' + x + '" x2="' + x + '" y1="' + Y0 + '" y2="' + Y1 + '"/><line x1="' + X0 + '" x2="' + X1 + '" y1="' + y + '" y2="' + y + '"/>'; });
+    h += '</g><line x1="' + mx + '" x2="' + mx + '" y1="' + Y0 + '" y2="' + Y1 + '" stroke="var(--axis)"/><line x1="' + X0 + '" x2="' + X1 + '" y1="' + my + '" y2="' + my + '" stroke="var(--axis)"/>';
+    var Q = P.quadrants;
+    h += '<text class="q qn tx" data-fs="12" x="' + (X0 + 10) + '" y="' + (Y0 + 18) + '">' + esc(Q.tl) + '</text>';
+    h += '<text class="q qn tx" data-fs="12" x="' + (X1 - 10) + '" y="' + (Y0 + 18) + '" text-anchor="end">' + esc(Q.tr) + '</text>';
+    h += '<text class="q qn tx" data-fs="12" x="' + (X0 + 10) + '" y="' + (Y1 - 10) + '">' + esc(Q.bl) + '</text>';
+    h += '<text class="q qn tx" data-fs="12" x="' + (X1 - 10) + '" y="' + (Y1 - 10) + '" text-anchor="end">' + esc(Q.br) + '</text>';
+    h += '<text class="tx" data-fs="12" x="' + mx + '" y="' + (Y1 + 26) + '" text-anchor="middle" font-weight="600">' + esc(P.axes.x) + ' →</text>';
+    h += '<text class="tx" data-fs="11" x="' + X0 + '" y="' + (Y1 + 26) + '">' + esc(P.axes.low) + '</text><text class="tx" data-fs="11" x="' + X1 + '" y="' + (Y1 + 26) + '" text-anchor="end">' + esc(P.axes.high) + '</text>';
+    h += '<text class="tx" data-fs="12" font-weight="600" transform="translate(' + (X0 - 24) + ' ' + my + ') rotate(-90)" text-anchor="middle">' + esc(P.axes.y) + ' →</text>';
+    h += '<text class="tx" data-fs="11" x="' + (X0 - 10) + '" y="' + (Y0 + 10) + '" text-anchor="end">' + esc(P.axes.high) + '</text><text class="tx" data-fs="11" x="' + (X0 - 10) + '" y="' + Y1 + '" text-anchor="end">' + esc(P.axes.low) + '</text>';
+    if (o.tray){
+      h += '<rect x="' + X0 + '" y="' + top + '" width="' + (X1 - X0) + '" height="' + tall + '" rx="8" fill="none" stroke="var(--axis)" stroke-dasharray="4 4"/>';
+      h += '<text class="tx q" data-fs="12" x="' + (X0 + 12) + '" y="' + (named ? top + 28 : TY + 4) + '">' + esc(P.tray) + '</text>';
+    }
+    h += '<g class="links"></g>';
+    IDEAS.forEach(function(d){
+      h += '<g class="dot' + (o.act ? ' ' + o.act + '" tabindex="0" role="button" aria-label="' + esc(d.name) : '') + '" id="' + id + 'd' + d.k + '" data-k="' + d.k + '">' + (o.act ? '<circle class="hit"/>' : '') +
+        '<circle class="ring" r="' + (R[d.size] + 6) + '"/><circle class="b" r="' + R[d.size] + '"/><text class="lbl tx" data-fs="12.5">' + esc(d.name) + '</text></g>';
+    });
+    svg.innerHTML = h;
+  };
   M.g = function(k){ return $(id + 'd' + k); };
   M.pos = function(x, y){ return [X0 + x / 10 * (X1 - X0), Y1 - y / 10 * (Y1 - Y0)]; };
   M.val = function(px, py){ return [Math.max(0, Math.min(10, (px - X0) / (X1 - X0) * 10)), Math.max(0, Math.min(10, (Y1 - py) / (Y1 - Y0) * 10))]; };
-  M.trayPos = function(i){ return o.trayLabels ? [X0 + 196 + i * 150, TY] : [X0 + 206 + i * 72, TY]; };
+  M.trayPos = function(i){ return M.named ? [X0 + 105 + i * 210, TY] : o.trayLabels ? [X0 + 196 + i * 150, TY] : [X0 + 206 + i * 72, TY]; };
+  M.where = function(k){ return M.out[k] != null ? M.trayPos(M.out[k]) : M.pos(M.state[k].x, M.state[k].y); };
   M.at = function(k, p, still){
     var g = M.g(k); if (still) g.style.transition = 'none';
     g.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)';
     if (still){ void g.getBoundingClientRect(); g.style.transition = ''; }
   };
   M.place = function(k, still){
-    var d = IDEAS[k], g = M.g(k), s = M.state[k] || (M.state[k] = { x:d.x, y:d.y });
-    s.scored = true; M.at(k, M.pos(s.x, s.y), still);
-    var b = g.querySelector('.b'); b.style.fill = 'var(--c' + d.g + ')'; b.style.stroke = 'none'; b.style.strokeDasharray = '';
-    g.querySelector('.lbl').style.display = ''; g.classList.remove('tray');
+    var g = M.g(k), b = g.querySelector('.b'); delete M.out[k];
+    M.at(k, M.where(k), still);
+    b.style.fill = 'var(--c' + IDEAS[k].g + ')'; b.style.stroke = 'none'; b.style.strokeDasharray = ''; g.classList.remove('tray');
   };
   M.tray = function(k, i, still){
-    var g = M.g(k), s = M.state[k] || (M.state[k] = { x:IDEAS[k].x, y:IDEAS[k].y });
-    s.scored = false; M.at(k, M.trayPos(i), still);
-    var b = g.querySelector('.b'); b.style.fill = 'transparent'; b.style.stroke = 'var(--mute)'; b.style.strokeWidth = '1.5'; b.style.strokeDasharray = '3 3';
-    g.querySelector('.lbl').style.display = 'none'; g.classList.add('tray'); g.classList.remove('short');
+    var g = M.g(k), b = g.querySelector('.b'); M.out[k] = i;
+    M.at(k, M.where(k), still);
+    b.style.fill = 'transparent'; b.style.stroke = 'var(--mute)'; b.style.strokeWidth = '1.5'; b.style.strokeDasharray = '3 3'; g.classList.add('tray'); g.classList.remove('short');
   };
   M.short = function(k, on){ M.g(k).classList.toggle('short', !!on); };
+  M.seg = function(l){
+    var A = M.pos(M.state[l[0]].x, M.state[l[0]].y), B = M.pos(M.state[l[1]].x, M.state[l[1]].y), dx = B[0] - A[0], dy = B[1] - A[1], n = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ra = R[IDEAS[l[0]].size] + 3, rb = R[IDEAS[l[1]].size] + 5;
+    return [A[0] + dx / n * ra, A[1] + dy / n * ra, B[0] - dx / n * rb, B[1] - dy / n * rb];
+  };
   M.drawLinks = function(show, still){
-    LINKS.forEach(function(l, j){
-      var p = $(id + 'l' + j); if (!p) return;
-      var a = M.state[l[0]], b = M.state[l[1]];
-      if (!a || !b || a.x == null || b.x == null){ return; }
-      var A = M.pos(a.x, a.y), B = M.pos(b.x, b.y), dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
-      var ra = R[IDEAS[l[0]].size] + 3, rb = R[IDEAS[l[1]].size] + 5;
-      p.setAttribute('d', 'M' + (A[0] + dx / L * ra).toFixed(1) + ' ' + (A[1] + dy / L * ra).toFixed(1) + 'L' + (B[0] - dx / L * rb).toFixed(1) + ' ' + (B[1] - dy / L * rb).toFixed(1));
+    var box = svg.querySelector('.links');
+    if (box.childNodes.length !== links.length) box.innerHTML = links.map(function(){ return '<path class="lnk" marker-end="url(#' + id + 'ah)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>'; }).join('');
+    links.forEach(function(l, j){
+      var p = box.childNodes[j], s = M.seg(l).map(function(n){ return n.toFixed(1); });
+      p.setAttribute('d', 'M' + s[0] + ' ' + s[1] + 'L' + s[2] + ' ' + s[3]);
       if (still) p.style.transition = 'none';
       p.style.strokeDashoffset = show ? 0 : 100;
       if (still){ void p.getBoundingClientRect(); p.style.transition = ''; }
     });
   };
-  /* labels stay readable at every width: font size follows the drawing's scale; narrow drawings name the shortlist only */
+  /* Labels stay readable at every width (font size follows the drawing's scale) and take the first side of their dot
+     that is clear of other names, dots, arrows and the quadrant names. */
   M.fit = function(){
-    var w = svg.getBoundingClientRect().width || 720, k = 720 / w, narrow = w < 560;
-    $$('.tx', svg).forEach(function(t){ var fs = +t.dataset.fs * Math.min(k, 2.1); if (narrow) fs = Math.max(fs, +t.dataset.fs * Math.min(k, 1.9)); t.style.fontSize = fs.toFixed(1) + 'px'; });
-    svg.classList.toggle('narrow', narrow);
-    IDEAS.forEach(function(d){ var l = M.g(d.k).querySelector('.lbl'); if (!l) return; var g = M.g(d.k); var tr = g.classList.contains('tray');
-      if (tr && o.trayLabels && !narrow){ l.style.display = ''; l.setAttribute('x', R[d.size] + 8); l.setAttribute('text-anchor', 'start'); return; }
-      if (!tr && o.trayLabels){ var lf = d.x > 6.4; l.setAttribute('x', lf ? -(R[d.size] + 9) : R[d.size] + 9); l.setAttribute('text-anchor', lf ? 'end' : 'start'); }
-      l.style.display = (tr || ((narrow || o.shortLabels) && !g.classList.contains('short'))) ? 'none' : ''; });
+    var c = svg.getScreenCTM(); scale = (c && Math.abs(c.a)) || 1;
+    var k = o.fixed ? Math.max(1.25, Math.min(1.8, .56 / scale)) : Math.min(1 / scale, 2.1), few = M.small || o.shortLabels, fs = 12.5 * k;
+    $$('.tx', svg).forEach(function(t){ t.style.fontSize = (+t.dataset.fs * k).toFixed(1) + 'px'; });
+    $$('.hit', svg).forEach(function(h){ h.setAttribute('r', Math.max(R[IDEAS[+h.parentNode.dataset.k].size] + 2, (COARSE || M.small ? 22 : 12) / scale).toFixed(1)); });
+    var fixed = $$('.qn', svg).map(function(t){ var b = t.getBBox(); return { l:b.x, r:b.x + b.width, t:b.y, b:b.y + b.height }; });
+    var segs = links.map(M.seg), dots = [], must = [], maybe = [], put = {};
+    IDEAS.forEach(function(d){
+      var g = M.g(d.k), l = g.querySelector('.lbl'), out = M.out[d.k] != null, sh = g.classList.contains('short'), later = o.final && !sh && d.short, p = o.final ? M.pos(M.state[d.k].x, M.state[d.k].y) : M.where(d.k);
+      l.style.display = '';
+      if (!out || o.final) dots.push({ k:d.k, x:p[0], y:p[1], r:R[d.size] + (sh || later ? 7.5 : 1) });
+      if (out && !o.final){
+        if (!o.trayLabels) l.style.display = 'none';
+        else if (M.named) put1(l, [0, R[d.size] + 9 + fs * .8, 'middle']); else put1(l, [R[d.size] + 8, fs * .36, 'start']);
+        return;
+      }
+      var it = { k:d.k, l:l, p:p, r:R[d.size], left:M.state[d.k].x > 6.4, w:l.getComputedTextLength() * (later ? 1.07 : 1), rank:M.must[d.k] ? 0 : sh || later ? 1 : 2, hide:later };
+      if (!few || M.must[d.k] || sh || later) must.push(it); else if (o.fitNames) maybe.push(it); else l.style.display = 'none';
+    });
+    function put1(l, s){ l.setAttribute('x', s[0].toFixed(1)); l.setAttribute('y', s[1].toFixed(1)); l.setAttribute('text-anchor', s[2]); }
+    function best(it){
+      var g = it.r + 9, up = -g - fs * .1, dn = g + fs * .75, r = [g, fs * .36, 'start'], l = [-g, fs * .36, 'end'], win = null, slide = [];
+      [0, .15, .3, .45, .6, .75, .9, 1].forEach(function(f){ slide.push([-it.w * f, dn, 'start'], [-it.w * f, up, 'start'], [-it.w * f, dn + fs * .45, 'start'], [-it.w * f, up - fs * .45, 'start']); });
+      [0, .15, .3, .45, .6, .75, .9, 1].forEach(function(f){ slide.push([-it.w * f, dn + fs * .9, 'start'], [-it.w * f, up - fs * .9, 'start']); });
+      (it.left ? [l, r] : [r, l]).concat([[0, dn, 'middle'], [0, up, 'middle'], [g * .6, dn, 'start'], [-g * .6, dn, 'end'], [g * .6, up, 'start'], [-g * .6, up, 'end'],
+        [-g, dn, 'start'], [g, dn, 'end'], [-g, up, 'start'], [g, up, 'end'], [g, fs * .36 + fs * .6, 'start'], [g, fs * .36 - fs * .6, 'start'], [-g, fs * .36 + fs * .6, 'end'], [-g, fs * .36 - fs * .6, 'end']], slide).forEach(function(s, i){
+        var x = it.p[0] + s[0] - (s[2] === 'end' ? it.w : s[2] === 'middle' ? it.w / 2 : 0), y = it.p[1] + s[1];
+        var b = { l:x, r:x + it.w, t:y - fs * .78, b:y + fs * .22 }, cost = i * .015;
+        if (b.l < X0 + 3 || b.r > X1 - 3 || b.t < Y0 + 3 || b.b > Y1 - 3) cost += 20;
+        fixed.forEach(function(f){ if (hitRect(b, f, 2)) cost += 8; });
+        /* a name must not touch another dot, nor sit closer to it than to its own */
+        var own = gap(b, it.p[0], it.p[1]) - it.r;
+        dots.forEach(function(c){ if (c.k === it.k) return; if (hitCircle(b, c)) cost += 8; else if (gap(b, c.x, c.y) - c.r < own) cost += 6; });
+        segs.forEach(function(q){ if (hitLine(b, q)) cost += 5; });
+        for (var j in put) if (+j !== it.k && hitRect(b, put[j].b, 3)) cost += 10;
+        if (!win || cost < win.cost) win = { s:s, b:b, cost:cost };
+      });
+      return win;
+    }
+    must.sort(function(a, b){ return a.rank - b.rank || a.k - b.k; });
+    for (var pass = 0; pass < 4; pass++) must.forEach(function(it){ put[it.k] = best(it); });
+    maybe.forEach(function(it){ var w = best(it); if (w.cost < 1) put[it.k] = w; else it.l.style.display = 'none'; });
+    must.concat(maybe).forEach(function(it){ if (put[it.k]){ put1(it.l, put[it.k].s); it.l.classList.toggle('over', put[it.k].cost >= 1); } if (it.hide) it.l.style.display = 'none'; });
   };
-  addEventListener('resize', M.fit);
+  M.refresh = function(still){
+    IDEAS.forEach(function(d){ if (M.out[d.k] != null) M.tray(d.k, M.out[d.k], still); else M.place(d.k, still); });
+    if (links.length || svg.querySelector('.lnk')) M.drawLinks(true, true);
+    M.fit();
+  };
+  /* the dot under the pointer: the nearest one inside its touch area */
+  M.pt = function(e){ var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  M.near = function(e){
+    var p = M.pt(e), reach = (COARSE || M.small ? 22 : 12) / scale, hit = null, min = 1e9;
+    IDEAS.forEach(function(d){ var q = M.where(d.k), n = Math.sqrt(Math.pow(q[0] - p.x, 2) + Math.pow(q[1] - p.y, 2)); if (n < Math.max(reach, R[d.size] + 2) && n < min){ min = n; hit = d.k; } });
+    if (hit == null){ var g = e.target.closest && e.target.closest('.dot'); if (g && svg.contains(g)) hit = +g.dataset.k; }
+    return hit;
+  };
+  addEventListener('resize', function(){ if (!o.fixed && SMALL.matches !== M.small){ M.build(); o.restore(M); } else M.fit(); });
+  M.build();
   return M;
 }
+/* one pointer gesture on a matrix: calls start(k), move(point), end(k, point, moved) */
+function gesture(M, h){
+  var svg = M.svg, G = null;
+  svg.addEventListener('pointerdown', function(e){
+    if (G || e.button > 0) return;
+    var k = M.near(e), p = M.pt(e), q = k == null ? [0, 0] : M.where(k);
+    if (k != null){ e.preventDefault(); M.g(k).focus({ preventScroll:true }); }
+    G = { k:k, id:e.pointerId, x:e.clientX, y:e.clientY, ox:q[0] - p.x, oy:q[1] - p.y, moved:false, e:e };
+  });
+  svg.addEventListener('touchmove', function(e){ if (G && G.k != null) e.preventDefault(); }, { passive:false });
+  document.addEventListener('pointermove', function(e){
+    if (!G || e.pointerId !== G.id) return;
+    if (!G.moved && Math.abs(e.clientX - G.x) + Math.abs(e.clientY - G.y) > 5){ G.moved = true; if (G.k != null) h.start(G.k, G.e); }
+    if (G.moved && G.k != null) h.move(G.k, M.pt(e), G);
+  });
+  function done(e){
+    if (!G || e.pointerId !== G.id) return; var g = G; G = null;
+    if (e.type === 'pointercancel'){ if (g.moved && g.k != null) h.cancel(g.k); return; }
+    if (!g.moved) h.tap(g.k); else if (g.k != null) h.end(g.k, M.pt(e), g, e);
+  }
+  document.addEventListener('pointerup', done); document.addEventListener('pointercancel', done);
+}
+function round1(n){ return Math.round(n * 10) / 10; }
+function dotKey(e){ var g = e.target.closest && e.target.closest('.dot'); return g ? +g.dataset.k : null; }
+function readout(k){ var s = LIVE[k]; return fmt(P.score.readout, { name:IDEAS[k].name, v:s.y.toFixed(1), f:s.x.toFixed(1), q:P.quadrants[quad(s.x, s.y)] }); }
 
 /* ---------- hero: ideas drop from the tray onto the grid, the shortlist is ringed, arrows say what comes first ---------- */
-var H = Matrix($('hmx'), { tray:true, links:true, shortLabels:true }), htimers = [];
-function heroStill(){ IDEAS.forEach(function(d){ H.place(d.k, true); H.short(d.k, d.short); }); H.drawLinks(true, true); H.fit(); }
+var htimers = [];
+var H = Matrix($('hmx'), { tray:true, links:startLinks(), shortLabels:true, final:true, restore:function(){ htimers.forEach(clearTimeout); heroStill(); } });
+function heroStill(){ IDEAS.forEach(function(d){ H.place(d.k, true); H.short(d.k, d.short); H.g(d.k).style.opacity = ''; }); H.drawLinks(true, true); H.fit(); }
 function heroRun(){
   htimers.forEach(clearTimeout); htimers = [];
   var order = [0, 3, 7, 11, 4, 2, 9, 1, 8, 5, 10, 6];
@@ -450,7 +578,6 @@ function heroRun(){
     htimers.push(setTimeout(function(){
       H.place(k); H.g(k).style.opacity = '';
       var waiting = order.slice(i + 1, i + 7); waiting.forEach(function(w, j){ H.tray(w, j); H.g(w).style.opacity = ''; });
-      H.fit();
     }, 450 + i * 260));
   });
   var t = 450 + order.length * 260 + 250;
@@ -460,144 +587,165 @@ function heroRun(){
 if (RM) heroStill(); else heroRun();
 $('hreplay').addEventListener('click', function(){ showView('matrix'); if (RM) heroStill(); else heroRun(); });
 
-/* the window's Matrix / Roadmap switch works, as in the tool */
+/* the window's Matrix / Roadmap switch works, as in the tool; both views share one box, so the card keeps its height */
+var HERO = { pos:startPos(), short:startShort(), links:startLinks() };
 function showView(v){
   $$('#hwin .seg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
-  $('hmx').hidden = v !== 'matrix'; $('hboard').hidden = v !== 'roadmap';
-  if (v === 'roadmap'){ var b = $('hboard'); b.classList.remove('on'); buildBoard(b); void b.offsetWidth; b.classList.add('on'); conflict(b); }
-  else H.fit();
+  var b = $('hboard'), road = v === 'roadmap';
+  $('hmx').classList.toggle('off', road); b.classList.toggle('off', !road);
+  if (road){ b.classList.remove('on'); buildBoard(b, HERO); void b.offsetWidth; b.classList.add('on'); conflict(b); }
 }
 $$('#hwin .seg button').forEach(function(b){ b.addEventListener('click', function(){ showView(b.dataset.view); }); });
 
 /* ---------- 1 collect: the pasted list becomes the sheet ---------- */
 $('paste').innerHTML = P.collect.paste.map(function(l){ return '<span class="ln' + (/:$/.test(l) ? ' h' : '') + '">' + esc(l) + '</span>'; }).join('');
 (function(){
-  var h = '<div class="row hd"><span>' + esc(P.collect.cols[0]) + '</span><span class="num">' + esc(P.collect.cols[1]) + '</span><span class="num">' + esc(P.collect.cols[2]) + '</span></div>', n = 0;
+  var h = '<div class="row hd"><span>' + esc(P.collect.cols[0]) + '</span><span class="num">' + esc(P.collect.cols[1]) + '</span><span class="num">' + esc(P.collect.cols[2]) + '</span></div>', n = 0, shown = 0;
   P.groups.forEach(function(gname, g){
     var items = IDEAS.filter(function(d){ return d.g === g; }).slice(0, 3);
     h += '<div class="row gr" style="transition-delay:' + (n++ * 70) + 'ms"><span><i style="background:var(--c' + g + ')"></i>' + esc(gname) + '</span><span></span><span></span></div>';
     items.forEach(function(d, j){
-      var scored = !(g === 2 && j === 2);
+      var scored = !(g === 2 && j === 2); shown++;
       h += '<div class="row it" style="transition-delay:' + (n++ * 70) + 'ms"><span>' + esc(d.name) + '</span>' + (scored ? '<span class="num">' + d.y.toFixed(1) + '</span><span class="num">' + d.x.toFixed(1) + '</span>' : '<span class="num u"></span><span class="num u">' + esc(P.collect.unscored) + '</span>') + '</div>';
     });
   });
-  $('sheet').innerHTML = h;
+  $('sheet').innerHTML = h + '<div class="row more"><span>' + esc(fmt(P.collect.more, { n:IDEAS.length - shown })) + '</span></div>';
 })();
 
-/* ---------- 2 score: drag from the tray onto the grid ---------- */
-var S = Matrix($('smx'), { tray:true, links:false, trayLabels:true });
+/* ---------- 2 score: drag a dot, from the tray or on the grid ---------- */
 var STRAY = [9, 1, 10];
-function scoreReset(){
-  IDEAS.forEach(function(d){ if (STRAY.indexOf(d.k) < 0) S.place(d.k, true); });
-  STRAY.forEach(function(k, i){ S.tray(k, i, true); }); S.fit();
-}
-scoreReset();
-function sayScore(k){
-  var s = S.state[k]; $('sreadout').textContent = fmt(P.score.readout, { name:IDEAS[k].name, v:s.y.toFixed(1), f:s.x.toFixed(1), q:P.quadrants[quad(s.x, s.y)] });
-}
-function scoreAt(k, x, y){ S.state[k] = { x:x, y:y, scored:true }; S.place(k); S.fit(); sayScore(k); }
-(function(){
-  var svg = $('smx'), drag = null;
-  function pt(e){ var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
-  STRAY.forEach(function(k){
-    var g = S.g(k); g.classList.add('grab'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', IDEAS[k].name);
-    g.addEventListener('pointerdown', function(e){ e.preventDefault(); drag = k; svg.setPointerCapture(e.pointerId); g.style.transition = 'none'; });
-    g.addEventListener('keydown', function(e){
-      var st = S.state[k], step = e.shiftKey ? 1 : .5, map = { ArrowLeft:[-step, 0], ArrowRight:[step, 0], ArrowUp:[0, step], ArrowDown:[0, -step] }, m = map[e.key];
-      if (!m) return; e.preventDefault();
-      var x = st.scored ? st.x : 5, y = st.scored ? st.y : 5;
-      if (st.scored){ x = Math.max(0, Math.min(10, x + m[0])); y = Math.max(0, Math.min(10, y + m[1])); }
-      scoreAt(k, x, y);
-    });
-  });
-  svg.addEventListener('pointermove', function(e){ if (drag == null) return; var p = pt(e); S.g(drag).style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)'; });
-  function up(e){
-    if (drag == null) return; var k = drag, g = S.g(k), p = pt(e); drag = null; g.style.transition = '';
-    if (p.x >= S.X0 && p.x <= S.X1 && p.y >= S.Y0 && p.y <= S.Y1){ var v = S.val(p.x, p.y); scoreAt(k, Math.round(v[0] * 10) / 10, Math.round(v[1] * 10) / 10); }
-    else if (S.state[k].scored) S.place(k); else S.tray(k, STRAY.indexOf(k));
-  }
-  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-})();
+var S = Matrix($('smx'), { tray:true, trayLabels:true, fitNames:true, state:LIVE, act:'grab', restore:function(M){ M.refresh(true); } });
+STRAY.forEach(function(k, i){ S.out[k] = i; });
+S.refresh(true);
+/* a dot changed place: every step that shows it follows */
+function moved(){ S.refresh(); MM.refresh(); keepTrace(); L.refresh(); road(); }
+function scoreAt(k, x, y){ LIVE[k].x = x; LIVE[k].y = y; delete S.out[k]; S.must = {}; S.must[k] = 1; moved(); $('sreadout').textContent = readout(k); }
+gesture(S, {
+  start:function(k){ S.touched = true; S.g(k).style.transition = 'none'; },
+  move:function(k, p, g){ S.g(k).style.transform = 'translate(' + (p.x + g.ox).toFixed(1) + 'px,' + (p.y + g.oy).toFixed(1) + 'px)'; },
+  end:function(k, p, g){
+    var x = p.x + g.ox, y = p.y + g.oy; S.g(k).style.transition = '';
+    if (x >= S.X0 && x <= S.X1 && y >= S.Y0 && y <= S.Y1){ var v = S.val(x, y); scoreAt(k, round1(v[0]), round1(v[1])); } else S.refresh();
+  },
+  cancel:function(k){ S.g(k).style.transition = ''; S.refresh(); },
+  tap:function(k){ if (k == null) return; S.touched = true; S.must = {}; S.must[k] = 1; S.fit(); if (S.out[k] == null) $('sreadout').textContent = readout(k); }
+});
+$('smx').addEventListener('keydown', function(e){
+  var k = dotKey(e), step = e.shiftKey ? 1 : .5, m = { ArrowLeft:[-step, 0], ArrowRight:[step, 0], ArrowUp:[0, step], ArrowDown:[0, -step] }[e.key];
+  if (k == null || !m) return; e.preventDefault(); S.touched = true;
+  if (S.out[k] != null) scoreAt(k, 5, 5);
+  else scoreAt(k, round1(Math.max(0, Math.min(10, LIVE[k].x + m[0]))), round1(Math.max(0, Math.min(10, LIVE[k].y + m[1]))));
+});
 
-/* ---------- 3 matrix: trace a chain ---------- */
-var MM = Matrix($('mmx'), { links:true, allLabels:false });
-IDEAS.forEach(function(d){ MM.place(d.k, true); });
-MM.drawLinks(true, true); MM.fit();
+/* ---------- 3 matrix: trace a chain, record what comes first ---------- */
+var traced = null;
+var MM = Matrix($('mmx'), { links:LINKS, fitNames:true, state:LIVE, act:'pick', restore:function(M){ M.refresh(true); keepTrace(); } });
+MM.refresh(true);
 function chain(k){
   var seen = {}; seen[k] = 1; var grow = true;
   while (grow){ grow = false; LINKS.forEach(function(l){ if (seen[l[0]] && !seen[l[1]]){ seen[l[1]] = 1; grow = true; } if (seen[l[1]] && !seen[l[0]]){ seen[l[0]] = 1; grow = true; } }); }
   return seen;
 }
-function trace(k){
-  var svg = $('mmx');
-  $$('.lit', svg).forEach(function(e){ e.classList.remove('lit'); });
-  if (k == null){ svg.classList.remove('tracing'); $('mreadout').textContent = ''; MM.fit(); return; }
-  var c = chain(k), n = 0;
-  IDEAS.forEach(function(d){ if (c[d.k]){ MM.g(d.k).classList.add('lit'); if (d.k !== k) n++; } });
-  LINKS.forEach(function(l, j){ if (c[l[0]] && c[l[1]]) $('mmxl' + j).classList.add('lit'); });
-  svg.classList.add('tracing');
-  /* traced dots show their names, even on a phone */
-  IDEAS.forEach(function(d){ var l = MM.g(d.k).querySelector('.lbl'); if (c[d.k]) l.style.display = ''; });
-  $('mreadout').textContent = n ? fmt(P.matrix.traced, { name:IDEAS[k].name, n:IDEAS.filter(function(d){ return c[d.k] && d.k !== k; }).map(function(d){ return d.name; }).join(', ') }) : fmt(P.matrix.none, { name:IDEAS[k].name });
+function light(k){
+  var svg = $('mmx'), c = k == null ? {} : chain(k); traced = k; MM.must = c;
+  IDEAS.forEach(function(d){ MM.g(d.k).classList.toggle('lit', !!c[d.k]); });
+  $$('.lnk', svg).forEach(function(p, j){ p.classList.toggle('lit', !!(LINKS[j] && c[LINKS[j][0]])); });
+  svg.classList.toggle('tracing', k != null); MM.fit();
+  return c;
 }
-IDEAS.forEach(function(d){
-  var g = MM.g(d.k); g.classList.add('pick'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', d.name);
-  g.addEventListener('click', function(e){ e.stopPropagation(); trace(d.k); });
-  g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); trace(d.k); } if (e.key === 'Escape') trace(null); });
-});
-$('mmx').addEventListener('click', function(){ trace(null); });
+function keepTrace(){ if (traced != null) light(traced); }
+function trace(k){
+  var c = light(k), names = IDEAS.filter(function(d){ return c[d.k] && d.k !== k; }).map(function(d){ return d.name; });
+  $('mreadout').textContent = k == null ? '' : names.length ? fmt(P.matrix.traced, { name:IDEAS[k].name, n:names.join(', ') }) : fmt(P.matrix.none, { name:IDEAS[k].name });
+}
+function leadsTo(a, b){ return a === b || LINKS.some(function(l){ return l[0] === a && leadsTo(l[1], b); }); }
+function record(a, b){
+  var at = -1, msg = P.matrix.recorded; LINKS.forEach(function(l, j){ if (l[0] === a && l[1] === b) at = j; });
+  if (at >= 0){ LINKS.splice(at, 1); msg = P.matrix.removed; }
+  else if (leadsTo(b, a)) msg = P.matrix.loop;
+  else LINKS.push([a, b]);
+  MM.drawLinks(true, true); light(a); road();
+  $('mreadout').textContent = fmt(msg, { a:IDEAS[a].name, b:IDEAS[b].name });
+}
+(function(){
+  var svg = $('mmx'), line = null, linking = false, from = null;
+  function stop(){ if (line) line.remove(); line = null; $$('.aim', svg).forEach(function(g){ g.classList.remove('aim'); }); }
+  gesture(MM, {
+    /* as in the tool: a drag moves the dot, Shift-drag draws an order; on a touch screen the drag draws the order */
+    start:function(k, e){
+      MM.touched = true; linking = e.shiftKey || e.pointerType !== 'mouse';
+      if (!linking){ MM.g(k).style.transition = 'none'; from = [LIVE[k].x, LIVE[k].y]; return; }
+      line = document.createElementNS('http://www.w3.org/2000/svg', 'path'); line.setAttribute('class', 'lnk lit draft'); line.setAttribute('marker-end', 'url(#mmxah)'); svg.appendChild(line);
+    },
+    move:function(k, p, g){
+      if (linking){ var a = MM.where(k); line.setAttribute('d', 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + p.x.toFixed(1) + ' ' + p.y.toFixed(1)); return; }
+      var v = MM.val(p.x + g.ox, p.y + g.oy); LIVE[k].x = v[0]; LIVE[k].y = v[1]; MM.at(k, MM.where(k)); MM.drawLinks(true, true);
+    },
+    end:function(k, p, g, e){
+      if (linking){ stop(); var to = MM.near(e); if (to != null && to !== k) record(k, to); return; }
+      MM.g(k).style.transition = ''; LIVE[k].x = round1(LIVE[k].x); LIVE[k].y = round1(LIVE[k].y); delete S.out[k];
+      moved(); $('mreadout').textContent = readout(k);
+    },
+    cancel:function(k){ if (linking) return stop(); MM.g(k).style.transition = ''; LIVE[k].x = from[0]; LIVE[k].y = from[1]; MM.refresh(); },
+    tap:function(k){ MM.touched = true; trace(k); }
+  });
+  svg.addEventListener('click', function(e){ if (e.detail === 0 && dotKey(e) != null) trace(dotKey(e)); });
+  svg.addEventListener('keydown', function(e){
+    var k = dotKey(e); if (k == null) return;
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); MM.touched = true; trace(k); }
+    if (e.key === 'Escape') trace(null);
+  });
+})();
 
-/* ---------- 4 shortlist: double-click rings, Focus fades the rest ---------- */
-var L = Matrix($('lmx'), { links:false });
-var SH = {};
-IDEAS.forEach(function(d){ L.place(d.k, true); SH[d.k] = d.short; });
-function shortCount(){ var n = 0; for (var k in SH) if (SH[k]) n++; $('scount').textContent = fmt(P.shortlist.count, { n:n }); }
-function applyShort(){ IDEAS.forEach(function(d){ L.short(d.k, SH[d.k]); }); shortCount(); L.fit(); }
-IDEAS.forEach(function(d){
-  var g = L.g(d.k); g.classList.add('pick'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', d.name);
-  g.addEventListener('dblclick', function(){ SH[d.k] = !SH[d.k]; applyShort(); });
-  g.addEventListener('click', function(){ if (matchMedia('(pointer:coarse)').matches){ SH[d.k] = !SH[d.k]; applyShort(); } });
-  g.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); SH[d.k] = !SH[d.k]; applyShort(); } });
-});
+/* ---------- 4 shortlist: double-click rings (a tap on touch screens), Focus fades the rest ---------- */
+var L = Matrix($('lmx'), { state:LIVE, act:'pick', restore:function(M){ M.refresh(true); applyShort(); } });
+L.refresh(true);
+function applyShort(){ IDEAS.forEach(function(d){ L.short(d.k, SH[d.k]); }); $('scount').textContent = fmt(P.shortlist.count, { n:SH.filter(Boolean).length }); L.fit(); }
+function toggleShort(k){ if (k == null) return; L.touched = true; SH[k] = !SH[k]; applyShort(); road(); }
+$('lmx').addEventListener('dblclick', function(e){ if (!TOUCH) toggleShort(L.near(e)); });
+$('lmx').addEventListener('click', function(e){ if (TOUCH) toggleShort(L.near(e)); });
+$('lmx').addEventListener('keydown', function(e){ if (e.key === 'Enter' && dotKey(e) != null){ e.preventDefault(); toggleShort(dotKey(e)); } });
 $('focusbtn').addEventListener('click', function(){ var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(on)); $('lmx').classList.toggle('focus', on); });
-shortCount(); L.fit();
+applyShort();
 
-/* ---------- 5 roadmap: lanes per group, Now / Next / Later, a conflict in red ---------- */
+/* ---------- 5 roadmap: lanes per group, Now / Next / Later, a conflict in red; Deprioritise stays off, as in the tool ---------- */
 var SEED = { tr:0, tl:1, br:2 };
-function buildBoard(el){
+function phaseOf(D, k){ return D.short[k] ? SEED[quad(D.pos[k].x, D.pos[k].y)] : undefined; }
+function buildBoard(el, D){
   var h = '<div class="bd"><span></span>' + P.phases.map(function(p){ return '<span class="ph">' + esc(p) + '</span>'; }).join(''), n = 0;
+  el._bad = D.links.filter(function(l){ return phaseOf(D, l[0]) > phaseOf(D, l[1]); });
   P.groups.forEach(function(gname, g){
     h += '<span class="ln" style="background:var(--t' + g + ')"><i style="background:var(--c' + g + ')"></i>' + esc(gname) + '</span>';
     [0, 1, 2].forEach(function(ph){
       h += '<div class="cell c' + ph + (ph === 2 ? ' last' : '') + '" style="background:var(--t' + g + ')">';
       IDEAS.forEach(function(d){
-        if (d.g !== g || !d.short || SEED[quad(d.x, d.y)] !== ph) return;
-        var warn = d.k === 4 ? '<svg class="warn" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l7.5 14h-15z" fill="currentColor"/><path d="M9 6.5v4.2M9 12.6v.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>' : '';
-        h += '<span class="card" data-k="' + d.k + '" style="color:var(--c' + g + ');transition-delay:' + (200 + n++ * 120) + 'ms"><span>' + esc(d.name) + '</span>' + warn + '</span>';
+        if (d.g !== g || phaseOf(D, d.k) !== ph) return;
+        var bad = el._bad.filter(function(l){ return l[1] === d.k; }).map(function(l){ return fmt(P.roadmap.conflict, { a:IDEAS[l[0]].name, b:d.name }); });
+        var warn = bad.length ? '<svg class="warn" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l7.5 14h-15z" fill="currentColor"/><path d="M9 6.5v4.2M9 12.6v.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>' : '';
+        h += '<span class="card" data-k="' + d.k + '"' + (bad.length ? ' title="' + esc(bad.join('. ')) + '"' : '') + ' style="color:var(--c' + g + ');transition-delay:' + (200 + n++ * 120) + 'ms"><span>' + esc(d.name) + '</span>' + warn + '</span>';
       });
       h += '</div>';
     });
   });
   el.innerHTML = h + '</div><svg class="over" aria-hidden="true"></svg>';
-  var w = el.querySelector('.warn'); if (w) w.parentNode.setAttribute('title', P.roadmap.conflict);
 }
 function conflict(el){
-  var a = el.querySelector('.card[data-k="3"]'), b = el.querySelector('.card[data-k="4"]'), svg = el.querySelector('svg.over');
-  if (!a || !b || !svg) return;
-  var r0 = el.getBoundingClientRect(), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-  var x1 = ra.left - r0.left, y1 = ra.top - r0.top + ra.height / 2, x2 = rb.right - r0.left + 2, y2 = rb.top - r0.top + rb.height / 2;
-  svg.innerHTML = '<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'C' + (x1 - 30).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + (x2 + 30).toFixed(1) + ' ' + y2.toFixed(1) + ' ' + (x2 + 6).toFixed(1) + ' ' + y2.toFixed(1) + '"/>' +
-    '<path d="M' + (x2 + 8).toFixed(1) + ' ' + (y2 - 4.5).toFixed(1) + 'l-7 4.5 7 4.5z" fill="var(--bad)" stroke="none" style="stroke-dasharray:none"/>';
+  var svg = el.querySelector('svg.over'), r0 = el.getBoundingClientRect(); if (!svg) return;
+  svg.innerHTML = el._bad.map(function(l){
+    var ra = el.querySelector('.card[data-k="' + l[0] + '"]').getBoundingClientRect(), rb = el.querySelector('.card[data-k="' + l[1] + '"]').getBoundingClientRect();
+    var x1 = ra.left - r0.left, y1 = ra.top - r0.top + ra.height / 2, x2 = rb.right - r0.left + 2, y2 = rb.top - r0.top + rb.height / 2;
+    return '<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'C' + (x1 - 30).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + (x2 + 30).toFixed(1) + ' ' + y2.toFixed(1) + ' ' + (x2 + 6).toFixed(1) + ' ' + y2.toFixed(1) + '"/>' +
+      '<path d="M' + (x2 + 8).toFixed(1) + ' ' + (y2 - 4.5).toFixed(1) + 'l-7 4.5 7 4.5z" fill="var(--bad)" stroke="none" style="stroke-dasharray:none"/>';
+  }).join('');
 }
-buildBoard($('rboard'));
-addEventListener('resize', function(){ conflict($('rboard')); if (!$('hboard').hidden) conflict($('hboard')); });
-conflict($('rboard'));
+function road(){ var el = $('rboard'); buildBoard(el, { pos:LIVE, short:SH, links:LINKS }); conflict(el); $('rlegend').classList.toggle('off', !el._bad.length); }
+road();
+buildBoard($('hboard'), HERO);
+addEventListener('resize', function(){ conflict($('rboard')); conflict($('hboard')); });
 
 /* ---------- 6 export: the slide and the files ---------- */
-var X = Matrix($('xmx'), { links:true, fixed:true });
-IDEAS.forEach(function(d){ X.place(d.k, true); X.short(d.k, d.short); }); X.drawLinks(true, true);
-$$('.tx', $('xmx')).forEach(function(t){ t.style.fontSize = (+t.dataset.fs * 1.25) + 'px'; });
-IDEAS.forEach(function(d){ if (!d.short){ var l = X.g(d.k).querySelector('.lbl'); l.parentNode.removeChild(l); } });
+var X = Matrix($('xmx'), { links:startLinks(), fixed:true, shortLabels:true });
+IDEAS.forEach(function(d){ X.short(d.k, d.short); }); X.refresh(true);
 $('files').innerHTML = P.export.files.map(function(f, i){
   return '<li style="transition-delay:' + (120 + i * 110) + 'ms"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M4 2h22l10 10v32H4z" fill="var(--surf)" stroke="var(--axis)" stroke-width="1.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="none" stroke="var(--axis)" stroke-width="1.5" stroke-linejoin="round"/><text x="20" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--acc)" font-family="system-ui,sans-serif">.' + esc(f.ext) + '</text></svg><span><b>' + esc(f.name) + '</b><span>' + esc(f.line) + '</span></span></li>';
 }).join('');
@@ -605,16 +753,13 @@ $('files').innerHTML = P.export.files.map(function(f, i){
 /* ---------- scenes play when a third of them is in view ---------- */
 var scenes = {
   collect:function(on){ $('collect').classList.toggle('on', on); },
-  score:function(on){
-    if (!on || RM){ if (RM && on && !S.state[9].scored) scoreAt(9, IDEAS[9].x, IDEAS[9].y); return; }
-    if (!S.state[9].scored) setTimeout(function(){ if (!S.state[9].scored) scoreAt(9, IDEAS[9].x, IDEAS[9].y); }, 600);
-  },
-  matrix:function(on){ if (on && !$('mmx').classList.contains('tracing')) setTimeout(function(){ trace(3); }, RM ? 0 : 700); },
+  score:function(on){ if (on) setTimeout(function(){ if (!S.touched && S.out[9] != null) scoreAt(9, LIVE[9].x, LIVE[9].y); }, RM ? 0 : 600); },
+  matrix:function(on){ if (on) setTimeout(function(){ if (!MM.touched) trace(3); }, RM ? 0 : 700); },
   shortlist:function(on){
-    if (!on) return;
+    if (!on || L.touched) return;
     if (RM){ applyShort(); return; }
     IDEAS.forEach(function(d){ L.short(d.k, false); });
-    IDEAS.filter(function(d){ return SH[d.k]; }).forEach(function(d, i){ setTimeout(function(){ L.short(d.k, true); L.fit(); }, 300 + i * 180); });
+    IDEAS.filter(function(d){ return SH[d.k]; }).forEach(function(d, i){ setTimeout(function(){ if (SH[d.k]){ L.short(d.k, true); L.fit(); } }, 300 + i * 180); });
   },
   roadmap:function(on){ $('roadmap').classList.toggle('on', on); if (on) setTimeout(function(){ conflict($('rboard')); }, 50); },
   export:function(on){ $('export').classList.toggle('on', on); }

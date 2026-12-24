@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF7FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16101A" media="(prefers-color-scheme: dark)">
 <title>Literacy glossary</title>
 <meta name="description" content="Literacy glossary: a business-technology lexicon you read like a printed dictionary, filed by architecture layer.">
 <link rel="icon" href="glossary-favicon.svg" type="image/svg+xml">
@@ -42,6 +44,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--s
 a{color:inherit}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}
 h1,h3{text-wrap:balance}
+p{text-wrap:pretty}
 ul,ol{list-style:none}
 [hidden]{display:none!important}
 .wrap{max-width:calc(1224px + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
@@ -76,6 +79,7 @@ kbd{font:500 12px/1.4 var(--sans);color:var(--mute);border:1px solid var(--p3);b
 .sfield{position:relative;flex:1 1 200px;min-width:0}
 .sfield svg{position:absolute;left:11px;top:50%;translate:0 -50%;color:var(--mute)}
 .sfield kbd{position:absolute;right:10px;top:50%;translate:0 -50%}
+@media (hover:none){.sfield kbd{display:none}}
 .sinput{width:100%;height:38px;border:1px solid var(--p2);border-radius:4px;background:var(--ground);color:var(--ink);font:400 15px/1 var(--sans);padding:0 40px 0 34px}
 .sinput::placeholder{color:var(--mute)}
 .sinput:focus{border-color:var(--p);outline:none}
@@ -94,6 +98,7 @@ kbd{font:500 12px/1.4 var(--sans);color:var(--mute);border:1px solid var(--p3);b
 .thumbs{position:absolute;right:-1px;top:50%;translate:0 -50%;display:grid;gap:3px;z-index:3}
 .thumbs button{appearance:none;border:0;cursor:pointer;display:grid;place-items:center;width:44px;min-height:64px;margin-left:auto;padding:14px 0;writing-mode:vertical-rl;rotate:180deg;border-radius:0 9px 9px 0;font:600 12px/1 var(--sans);letter-spacing:.04em;color:var(--ink);background:var(--g);transition:width .26s var(--expo),background-color .26s,color .26s}
 .thumbs button:nth-child(odd){--g:var(--p4)} .thumbs button:nth-child(even){--g:var(--p3)} .thumbs button:nth-child(5){--g:var(--p2)}
+@media (prefers-color-scheme:dark){.thumbs button:nth-child(5){--g:#7C4B95}}
 @media (hover:hover) and (pointer:fine){.thumbs button:hover{width:50px}}
 .thumbs button.on{width:58px;background:var(--p);color:var(--on-p)}
 .thumbs button:focus-visible{outline-offset:-3px}
@@ -207,8 +212,8 @@ kbd{font:500 12px/1.4 var(--sans);color:var(--mute);border:1px solid var(--p3);b
 .xls{background:var(--ground);border:1px solid var(--line);border-radius:6px;overflow:hidden;font:400 13px/1.3 var(--sans)}
 .xls .tab{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font:500 12.5px/1 var(--sans);color:var(--mute)}
 .xls .tab svg{color:var(--xl-ink)}
-.grid{display:grid;grid-template-columns:22px minmax(0,1.15fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.6fr)}
-.grid>span{padding:7px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .3s}
+.grid{display:grid;grid-template-columns:22px minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,1fr)}
+.grid>span{padding:7px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background-color .3s}
 .grid>span.h{font-weight:600;background:var(--tint)}
 .grid>span.rn{color:var(--mute);text-align:center;padding:7px 0;background:var(--tint);font-size:12px}
 .grid>span.hit{background:var(--xl);color:var(--xl-ink)}
@@ -223,7 +228,8 @@ kbd{font:500 12px/1.4 var(--sans);color:var(--mute);border:1px solid var(--p3);b
 .mini li span{font:400 13.5px/1.4 var(--serif);color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini li.wait{opacity:.2;transform:translateX(-10px)}
 .toast{display:flex;align-items:center;gap:14px;margin:16px 0 0;justify-self:start;background:var(--ink);color:var(--paper);border-radius:6px;padding:10px 14px;font:500 13.5px/1 var(--sans);box-shadow:0 8px 24px -6px rgba(30,20,36,.35);transition:opacity .3s,transform .3s var(--out)}
-.toast u{text-decoration-color:var(--p3);text-underline-offset:3px;cursor:pointer}
+.toast button{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:16px 6px;margin:-16px -6px;text-decoration:underline;text-decoration-color:var(--p3);text-underline-offset:3px;cursor:pointer}
+.mini li.gone,.file.gone{visibility:hidden}
 .toast.wait{opacity:.55}
 .file{display:flex;align-items:center;gap:14px;margin-top:22px;transition:opacity .4s,transform .5s var(--expo)}
 .file.wait{opacity:.22;transform:translateY(10px)}
@@ -237,8 +243,6 @@ kbd{font:500 12px/1.4 var(--sans);color:var(--mute);border:1px solid var(--p3);b
 @media (max-width:759px){
   .flow{grid-template-columns:1fr;gap:10px}
   .arrow{rotate:90deg;height:28px}
-  .grid{grid-template-columns:22px minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.4fr)}
-  .grid>.c4{display:none}
 }
 
 /* layout: parts with drag handles beside the live entry */
@@ -278,18 +282,30 @@ footer{margin-top:136px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}
 }
+
+/* ---- the glossary's own strip ---- */
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--paper);padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;font:600 14px/1 var(--sans);text-decoration:none;border-radius:4px}
+.skip:focus{top:6px}
+main:focus{outline:none}
+.top{position:relative;display:flex;align-items:center;gap:4px;height:48px;padding:0 max(16px,var(--gut));background:var(--ground);border-bottom:1px solid var(--line)}
+.brand-s{display:inline-flex;align-items:center;gap:9px;height:44px;margin-right:20px;font:700 19px/1 var(--serif);text-decoration:none}
+.brand-s .notch{width:18px;height:18px}
+.top nav{margin-left:0}
+.top nav a{min-height:44px;font:italic 400 16px/1 var(--serif);color:var(--mute);padding:0 12px;border-radius:0}
+.top .portlink{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 4px 0 12px;font:500 13px/1 var(--sans);color:var(--p);text-decoration:underline;text-decoration-color:var(--p2);text-underline-offset:.3em}
+@media (max-width:759px){.top nav{display:none}}
+@media (max-width:759px){.btn.small,.foot-back{min-height:44px}.btn.live{min-height:48px}.sinput{height:44px}.thumbs button,.thumbs button.on,.thumbs button:hover{min-height:44px;min-width:52px}.frow .btn{min-height:44px;min-width:44px}.btn{min-height:44px}.part .grip{width:44px;height:44px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-copy="glossaryPage.skip">Skip to the content</a>
 <header class="top">
-  <div class="wrap">
-    <a class="btn small" href="index.html" aria-label="Back to Rayane's bench" data-copy-aria="glossaryPage.back">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.bench">Bench</span></a>
-    <nav aria-label="Sections"><a href="#layers" data-copy="glossaryPage.nav.layers">Layers</a><a href="#lookup" data-copy="glossaryPage.nav.lookup">Look up</a><a href="#senses" data-copy="glossaryPage.nav.senses">Senses</a><a href="#links" data-copy="glossaryPage.nav.links">Links</a><a href="#team" data-copy="glossaryPage.nav.team">For the team</a></nav>
-  </div>
+  <a class="brand-s" href="#top" aria-label="Glossary, top"><svg class="notch" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h24v8.5a5.5 5.5 0 0 0 0 11V28H4z"/></svg><span data-copy="glossaryPage.sheet.title">Glossary</span></a>
+  <nav aria-label="Sections"><a href="#layers" data-copy="glossaryPage.nav.layers">Layers</a><a href="#lookup" data-copy="glossaryPage.nav.lookup">Look up</a><a href="#senses" data-copy="glossaryPage.nav.senses">Senses</a><a href="#links" data-copy="glossaryPage.nav.links">Links</a><a href="#team" data-copy="glossaryPage.nav.team">For the team</a></nav>
+  <a class="portlink" href="index.html#glossary" data-copy="glossaryPage.portfolio" data-copy-aria="glossaryPage.portfolioAria">Rayane El Metni</a>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="hero" id="top">
   <div class="wrap">
     <div class="lock">
@@ -300,7 +316,7 @@ footer{margin-top:136px;border-top:1px solid var(--line)}
     <div class="sheet" id="heroSheet" role="group" data-copy-aria="glossaryPage.hero.label">
       <div class="sbar">
         <div class="brand"><svg class="notch" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h24v8.5a5.5 5.5 0 0 0 0 11V28H4z"/></svg><div><b data-copy="glossaryPage.sheet.title">Glossary</b></div></div>
-        <div class="sfield"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><input class="sinput" type="search" tabindex="-1" readonly aria-hidden="true" data-copy-ph="glossaryPage.sheet.search"><kbd>/</kbd></div>
+        <div class="sfield"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><input class="sinput" id="hq" type="search" autocomplete="off" spellcheck="false" aria-controls="hArt" data-copy-ph="glossaryPage.sheet.search" data-copy-aria="glossaryPage.sheet.search"><kbd id="hqk">/</kbd></div>
       </div>
       <div class="rhead" aria-hidden="true"><b id="hHead">Integration</b><span id="hWord">Event streaming</span></div>
       <div class="sbody"><article class="art" id="hArt"></article><div class="thumbs" id="hTabs" role="group"></div></div>
@@ -369,7 +385,7 @@ footer{margin-top:136px;border-top:1px solid var(--line)}
       </div>
       <div class="trow">
         <div>
-          <p class="toast wait" id="toast"><span id="toastT"></span><u data-copy="glossaryPage.team.undo">Undo</u></p>
+          <p class="toast wait" id="toast" aria-live="polite"><span id="toastT"></span><button type="button" id="undo" data-copy="glossaryPage.team.undo">Undo</button></p>
           <div class="file wait" id="file"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path class="pg" d="M3 3h24l10 10v32H3z" stroke-width="1.5"/><path class="nt" d="M10 16h16v5a3.2 3.2 0 0 0 0 6.4V33H10z"/></svg><div><b data-copy="glossaryPage.team.file"></b><span data-copy="glossaryPage.team.fileNote"></span></div></div>
         </div>
         <button class="rp" type="button" id="teamRp" data-copy-aria="glossaryPage.team.replay"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8a4.5 4.5 0 1 0 1.3-3.2M3.5 2.5v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -392,7 +408,7 @@ footer{margin-top:136px;border-top:1px solid var(--line)}
 
 <footer>
   <div class="wrap foot">
-    <a class="btn small" href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.benchBack">Back to the bench</span></a>
+    <a class="btn small foot-back" href="index.html#glossary"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5"/></svg><span data-copy="site.benchBack">Back to the bench</span></a>
     <p data-copy="glossaryPage.invented">Every term, deck and slide shown is an invented sample.</p>
     <p data-copy="glossaryPage.footer">Designed and built by Rayane El Metni.</p>
   </div>
@@ -409,7 +425,10 @@ var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s
 var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
 /* ---------- copy: every word comes from copy-glossary.js ---------- */
-function cget(p){ return p.split(".").reduce(function(o, k){ return o == null ? o : o[k]; }, COPY); }
+var TOUCH = matchMedia("(hover:none)").matches;
+function look(p){ return p.split(".").reduce(function(o, k){ return o == null ? o : o[k]; }, COPY); }
+/* a line with a "...Touch" twin in the copy file shows the twin on a device without hover */
+function cget(p){ var t = TOUCH ? look(p + "Touch") : null; return t == null ? look(p) : t; }
 $$("[data-copy]").forEach(function(el){ var v = cget(el.dataset.copy); if (typeof v === "string") el.textContent = v; });
 $$("[data-copy-aria]").forEach(function(el){ var v = cget(el.dataset.copyAria); if (typeof v === "string") el.setAttribute("aria-label", v); });
 $$("[data-copy-ph]").forEach(function(el){ var v = cget(el.dataset.copyPh); if (typeof v === "string") el.setAttribute("placeholder", v); });
@@ -448,28 +467,49 @@ function onView(el, fn, thr){
   new IntersectionObserver(function(es){ es.forEach(function(x){ fn(x.isIntersecting); }); }, { threshold: thr || .35 }).observe(el);
 }
 
-/* ---------- hero: the tabs page through the lexicon ---------- */
+/* one search for both boxes: names, abbreviations and other names first, then the definitions */
+function find(t, layer){
+  function named(e){ return (e.word + " " + e.exp + " " + e.also).toLowerCase().indexOf(t) >= 0 ? 0 : 1; }
+  return E.filter(function(e){
+    if (layer >= 0 && e.layer !== layer) return false;
+    return !t || [e.word, e.exp, e.also, e.s1].join(" ").toLowerCase().indexOf(t) >= 0;
+  }).sort(function(a, b){ return t ? named(a) - named(b) : 0; });
+}
+
+/* ---------- hero: the tabs page through the lexicon, the search box turns to the term it finds ---------- */
 (function(){
-  var art = $("#hArt"), tabs = $("#hTabs"), order = ["stream", "lake", "mfa", "k8s", "cicd"], k = 0, timer = 0, auto = !RM, seen = false;
+  var art = $("#hArt"), tabs = $("#hTabs"), order = ["stream", "lake", "mfa", "k8s", "cicd"], k = 0, timer = 0, auto = !RM, seen = false, wait = 0;
+  var hq = $("#hq"), hk = $("#hqk");
   tabs.innerHTML = tabsHTML(1);
   function fill(e){
     art.innerHTML = '<div class="loc">' + locHTML(e) + '</div><div class="body swap">' + headHTML(e) + sense(1, esc(e.s1), true) + '</div>';
     $("#hHead").textContent = LAY[e.layer].name; $("#hWord").textContent = e.word;
   }
   function show(e, anim){
-    setTabs(tabs, e.layer);
+    setTabs(tabs, e.layer); clearTimeout(wait);
     if (!anim || RM) { fill(e); return; }
     var b = $(".swap", art); if (b) b.classList.add("out");
-    setTimeout(function(){ fill(e); art.classList.remove("wash"); void art.offsetWidth; art.classList.add("wash"); }, 190);
+    wait = setTimeout(function(){ fill(e); art.classList.remove("wash"); void art.offsetWidth; art.classList.add("wash"); }, 190);
   }
   function tick(){ k = (k + 1) % order.length; show(byId[order[k]], true); timer = setTimeout(tick, 3400); }
   show(byId[order[0]], false);
   fitTabs(tabs); addEventListener("resize", function(){ fitTabs(tabs); });
   tabs.addEventListener("click", function(ev){
     var b = ev.target.closest("button"); if (!b) return;
-    var i = $$("button", tabs).indexOf(b); auto = false; clearTimeout(timer);
+    var i = $$("button", tabs).indexOf(b); hq.value = ""; stop();
     var first = E.filter(function(e){ return e.layer === i; })[0]; k = order.indexOf(first.id); show(first, true);
   });
+  function stop(){ auto = false; clearTimeout(timer); hk.hidden = !!hq.value || document.activeElement === hq; }
+  hq.addEventListener("focus", stop); hq.addEventListener("blur", stop);
+  hq.addEventListener("input", function(){
+    stop(); clearTimeout(wait); art.setAttribute("aria-live", "polite");
+    var t = hq.value.trim().toLowerCase(), hit = find(t, -1)[0];
+    if (!t) return show(byId[order[k]], false);
+    if (hit) return show(hit, false);
+    setTabs(tabs, -1); $("#hHead").textContent = C.sheet.title; $("#hWord").textContent = "";
+    art.innerHTML = '<div class="loc"></div><div class="body"><p class="alsol">' + esc(C.lookup.none) + '</p></div>';
+  });
+  hq.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && hq.value) { ev.preventDefault(); hq.value = ""; hq.dispatchEvent(new Event("input")); } });
   onView($("#heroSheet"), function(v){
     clearTimeout(timer);
     if (v && auto) timer = setTimeout(tick, seen ? 1800 : 2200);
@@ -509,15 +549,7 @@ function onView(el, fn, thr){
   }
   function run(caret){
     var t = q.value.trim().toLowerCase();
-    var hits = E.filter(function(e){
-      if (layer >= 0 && e.layer !== layer) return false;
-      if (!t) return true;
-      return [e.word, e.exp, e.also, e.s1].join(" ").toLowerCase().indexOf(t) >= 0;
-    }).sort(function(a, b){
-      if (!t) return 0;
-      var sa = (a.word + " " + a.exp + " " + a.also).toLowerCase().indexOf(t) >= 0 ? 0 : 1, sb = (b.word + " " + b.exp + " " + b.also).toLowerCase().indexOf(t) >= 0 ? 0 : 1;
-      return sa - sb;
-    });
+    var hits = find(t, layer);
     var shown = t ? hits : hits.slice(0, 4);
     $("#qc").textContent = hits.length + (hits.length === 1 ? C.lookup.one : C.lookup.many);
     out.innerHTML = shown.length ? shown.map(function(e){
@@ -538,7 +570,7 @@ function onView(el, fn, thr){
   });
   addEventListener("keydown", function(ev){
     var a = document.activeElement;
-    if (ev.key === "/" && !(a && /INPUT|TEXTAREA/.test(a.tagName))) { ev.preventDefault(); q.focus(); q.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" }); }
+    if (ev.key === "/" && !(a && /INPUT|TEXTAREA/.test(a.tagName))) { ev.preventDefault(); var hq = $("#hq"), r = hq.getBoundingClientRect(); if (r.top >= 0 && r.bottom <= innerHeight) { hq.focus({ preventScroll: true }); return; } q.focus(); q.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" }); }
   });
   run();
   /* demo: type three lookups the first time it comes into view */
@@ -603,17 +635,25 @@ var K = C.k8s, k8 = byId.k8s, ct = byId.container;
 (function(){
   var rows = ["lake", "mfa", "k8s", "stream", "cicd"].map(function(id){ return byId[id]; });
   var g = $("#xgrid"), m = $("#mlist"), T = [];
-  var h = '<span class="rn"></span>' + C.team.cols.map(function(c, i){ return '<span class="h' + (i === 3 ? ' c4' : '') + '">' + esc(c) + '</span>'; }).join("");
+  var h = '<span class="rn"></span>' + C.team.cols.map(function(c, i){ return '<span class="h">' + esc(c) + '</span>'; }).join("");
   rows.forEach(function(e, r){
-    h += '<span class="rn">' + (r + 2) + '</span><span data-r="' + r + '">' + esc(e.word) + '</span><span data-r="' + r + '">' + esc(e.exp || "") + '</span><span data-r="' + r + '">' + esc(LAY[e.layer].name) + '</span><span class="c4" data-r="' + r + '">' + esc(e.s1) + '</span>';
+    h += '<span class="rn">' + (r + 2) + '</span><span data-r="' + r + '">' + esc(e.word) + '</span><span data-r="' + r + '">' + esc(e.exp || "") + '</span><span data-r="' + r + '">' + esc(LAY[e.layer].name) + '</span>';
   });
   g.innerHTML = h;
   m.innerHTML = rows.slice().sort(function(a, b){ return a.word.localeCompare(b.word); }).map(function(e){ return '<li data-id="' + e.id + '"><b>' + esc(e.word) + '</b><span>' + esc(e.s1) + '</span></li>'; }).join("");
   function count(n){ $("#toastT").textContent = n + " " + C.team.imported; }
   count(rows.length);
+  /* Undo takes the imported rows and the reader file away again; the same button brings them back */
+  var undone = false;
+  function state(off){
+    undone = off; $("#undo").textContent = off ? C.team.redo : C.team.undo; $("#file").classList.toggle("gone", off);
+    $$("li", m).forEach(function(li){ li.classList.toggle("gone", off); });
+    if (off) $("#toastT").textContent = rows.length + " " + C.team.undone;
+  }
+  $("#undo").addEventListener("click", function(){ T.forEach(clearTimeout); T = []; var off = !undone; end(); state(off); });
   function end(){ count(rows.length); $$("li", m).forEach(function(li){ li.classList.remove("wait"); }); $$(".hit", g).forEach(function(s){ s.classList.remove("hit"); }); $("#toast").classList.remove("wait"); $("#file").classList.remove("wait"); }
   function play(){
-    T.forEach(clearTimeout); T = [];
+    T.forEach(clearTimeout); T = []; state(false);
     if (RM) { end(); return; }
     $$("li", m).forEach(function(li){ li.classList.add("wait"); }); $("#toast").classList.add("wait"); $("#file").classList.add("wait"); count(0);
     rows.forEach(function(e, r){

@@ -435,7 +435,7 @@ footer p{margin:0}
     <div class="lv">
       <div>
         <div class="big" id="big" role="slider" tabindex="0" aria-label="Share on task" data-copy-aria="crux.discs.slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><svg id="bigSvg" viewBox="-110 -110 220 220"></svg></div>
-        <div class="lvword" id="lvWord">partly on task<span>62 %</span></div>
+        <div class="lvword" id="lvWord">partly on task<span>62%</span></div>
       </div>
       <div>
         <div class="mags" id="mags"></div>
@@ -763,7 +763,7 @@ function word(f){var w=K.discs.words;return f>=.75?w[0]:f>=.4?w[1]:w[2];}
 function renderLevel(){
   var C=themeC(false);
   bigSvg.innerHTML=disc(0,0,100,LV,C.ink2,C.ink2,5)+(function(){var h=segH(LV)*100,yw=100-h,x=Math.sqrt(Math.max(0,1e4-(100-h)*(100-h)));return LV>.01&&LV<.99?'<line x1="'+f2(-x-10)+'" y1="'+f2(yw)+'" x2="'+f2(-x-2)+'" y2="'+f2(yw)+'" stroke="'+C.ink3+'" stroke-width="1.5"/><line x1="'+f2(x+2)+'" y1="'+f2(yw)+'" x2="'+f2(x+10)+'" y2="'+f2(yw)+'" stroke="'+C.ink3+'" stroke-width="1.5"/>':'';})();
-  lvWord.innerHTML=word(LV)+'<span>'+Math.round(LV*100)+' %</span>';big.setAttribute('aria-valuenow',Math.round(LV*100));big.setAttribute('aria-valuetext',word(LV)+', '+Math.round(LV*100)+' percent');
+  lvWord.innerHTML=word(LV)+'<span>'+Math.round(LV*100)+'%</span>';big.setAttribute('aria-valuenow',Math.round(LV*100));big.setAttribute('aria-valuetext',word(LV)+', '+Math.round(LV*100)+' percent');
   var m='';[[11,K.discs.sizes[0]],[16,K.discs.sizes[1]],[22,K.discs.sizes[2]],[42,K.discs.sizes[3]],[64,K.discs.sizes[4]]].forEach(function(s){var z=s[0],r=z/2-.8;
     m+='<figure><svg width="'+z+'" height="'+z+'" viewBox="0 0 '+z+' '+z+'" aria-hidden="true">'+disc(z/2,z/2,r,LV,C.ink2,C.ink2,Math.max(1,z*.08))+'</svg><figcaption>'+s[1]+'<br>'+z+' pt</figcaption></figure>';});
   document.getElementById('mags').innerHTML=m;

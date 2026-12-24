@@ -1,10 +1,13 @@
-/* Prioritisation matrix page copy (9 Nov 2026). Loads after copy.js. Every idea, score, group and roadmap item is invented. */
+/* Prioritisation matrix page copy. Loads after copy.js. A key ending in Touch replaces its twin on devices without hover. Every idea, score, group and roadmap item is invented. */
 window.COPY = window.COPY || {};
 Object.assign(window.COPY, {
   matrixPage: {
     title: "Prioritisation matrix",
     description: "Prioritisation matrix: a workshop tool that turns a long list of ideas into a scored matrix, a shortlist and a roadmap.",
     back: "Back to Rayane's bench",
+    portfolio: "Rayane El Metni",
+    portfolioAria: "Back to the portfolio, Rayane El Metni",
+    skip: "Skip to the content",
     nav: { collect: "Collect", score: "Score", matrix: "Matrix", shortlist: "Shortlist", roadmap: "Roadmap", export: "Export" },
 
     what: "Turns a workshop's long list of ideas into a shortlist and a roadmap.",
@@ -34,36 +37,45 @@ Object.assign(window.COPY, {
       sheetLabel: "Initiatives sheet",
       cols: ["Initiative", "Value", "Feasibility"],
       unscored: "not yet scored",
-      toast: "Added 12 initiatives in 3 groups"
+      toast: "Added 12 initiatives in 3 groups",
+      more: "and {n} more"
     },
     score: {
-      title: "Scoring is a drag onto the grid, so the room argues about position, not numbers",
+      title: "The room scores an idea by dragging it to the place they agree on",
       lede: "Each idea waits in the tray until someone drags it; where it lands sets its value and feasibility at once. Arrow keys move a selected dot.",
+      ledeTouch: "Each idea waits in the tray until someone drags it; where it lands sets its value and feasibility at once. A dot on the grid can be moved again.",
       label: "Matrix with three ideas still in the Not yet scored tray; drag one onto the grid to score it",
       hint: "Drag a dot from the tray onto the grid.",
       readout: "{name}: value {v}, feasibility {f}, {q}."
     },
     matrix: {
       title: "Where an idea lands says what to do with it, and arrows say what must come first",
-      lede: "Quick wins top right, strategic bets top left, fill-ins bottom right. Shift-drag from one dot to another records that it comes before; Alt-click traces the whole chain.",
+      lede: "Quick wins top right, strategic bets top left, fill-ins bottom right. Shift-drag from one dot to another records which comes first; Alt-click traces the whole chain.",
+      ledeTouch: "Quick wins top right, strategic bets top left, fill-ins bottom right. Drag from one dot to another to record which comes first; tap a dot to trace the whole chain.",
       label: "The full matrix with dependency arrows; pick a dot to trace what it is linked to",
       hint: "Pick a dot to trace its chain.",
       traced: "{name}: linked to {n}.",
-      none: "{name}: no links."
+      none: "{name}: no links.",
+      recorded: "{a} now comes before {b}. Repeat the drag to remove it.",
+      removed: "{a} no longer has to come before {b}.",
+      loop: "Not recorded: {b} already comes before {a}."
     },
     shortlist: {
       title: "A double-click rings the ideas the room commits to",
-      lede: "Shortlisted ideas get a bold ring and a bold name; Focus shortlist fades the rest so the vote stays on what made the cut.",
+      titleTouch: "A tap rings the ideas the room commits to",
+      lede: "Shortlisted ideas get a bold ring and a bold name. Focus shortlist fades everything else.",
       label: "The matrix with shortlisted ideas ringed; double-click a dot to add or remove it",
+      labelTouch: "The matrix with shortlisted ideas ringed; tap a dot to add or remove it",
       focus: "Focus shortlist",
       count: "{n} shortlisted",
-      hint: "Double-click a dot, or press Enter on it."
+      hint: "Double-click a dot, or press Enter on it.",
+      hintTouch: "Tap a dot to add or remove it."
     },
     roadmap: {
       title: "The roadmap builds itself from the shortlist, one lane per group",
-      lede: "Quick wins land in Now, strategic bets in Next, fill-ins in Later. A card follows its dot when it changes quadrant, and an order that breaks a dependency turns red.",
+      lede: "Quick wins land in Now, strategic bets in Next, fill-ins in Later; Deprioritise stays off. Shortlist an idea above and its card appears here. Move its dot to another quadrant in the scoring step and the card follows. An order that breaks a dependency turns red.",
       label: "Roadmap board: three lanes, Now, Next and Later; a red dashed arrow marks an order conflict",
-      conflict: "Order conflict: Data catalogue must come before Order dashboard",
+      conflict: "Order conflict: {a} must come before {b}",
       legend: "Order conflict"
     },
     export: {
