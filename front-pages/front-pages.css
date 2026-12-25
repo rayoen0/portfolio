@@ -1,0 +1,31 @@
+*{margin:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding:24px 0 72px}
+body{min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column}
+a{color:inherit}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;background:#fff;color:#111;padding:12px 16px;font:600 16px/1.2 system-ui,sans-serif}
+.skip:focus{top:12px}
+/* the picture and its words share one stage that is scaled as a whole, so nothing in it shifts */
+#frame{flex:none;position:relative;overflow:hidden;overflow:clip;margin:0 auto}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+#film,#still{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+#film{opacity:0}#film.on{opacity:1}
+.hit{position:absolute;display:block;touch-action:manipulation}
+.tag{position:absolute;left:0;top:0;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2;will-change:transform}
+.tag b,.tag i{font-style:normal}
+a.tag b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a.tag:hover b,a.tag.over b{text-decoration-thickness:3.5px}
+/* a finger needs more room than the word takes */
+a.tag:after{content:"";position:absolute;inset:-9px -8px}
+#hd{position:absolute;z-index:2;pointer-events:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:2px}
+#bar{margin-top:auto;position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:26px;height:48px;padding:0 18px 0 26px;font-size:16px;line-height:1}
+#bar a{display:flex;align-items:center;height:48px;white-space:nowrap;text-underline-offset:3px;text-decoration-thickness:1px}
+#bar a:hover{text-decoration-thickness:3px}
+#bar #li{margin-left:auto}
+#pause{width:48px;height:48px;border:0;background:none;color:inherit;display:grid;place-items:center;position:relative;cursor:pointer;flex:none}
+#pause[hidden]{display:none}
+#pause:before{content:"";position:absolute;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%}
+#pause:after{content:"";width:8px;height:10px;border:solid currentColor;border-width:0 2.5px}
+#pause.off:after{width:0;height:0;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;margin-left:2px}
+.phone #bar{gap:16px;padding:0 4px 0 16px;font-size:14.5px}
+@media (max-width:360px){.phone #bar{gap:8px;font-size:13px;padding:0 0 0 10px}}

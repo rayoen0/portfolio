@@ -12,23 +12,28 @@ function tabs(on){var k=[['waves','today',25,18.500],['drop','liteapps',17,24],[
 /* ---------- home screen ---------- */
 var svgFridge='<svg viewBox="0 0 66 66"><defs><linearGradient id="fi" x2="0" y2="1"><stop stop-color="#E9F6FB"/><stop offset="1" stop-color="#A9D6E6"/></linearGradient></defs><rect width="66" height="66" fill="url(#fi)"/><path d="M21 56h4v4h-4zM41 56h4v4h-4z" fill="#0B3442"/><rect x="17" y="8" width="32" height="50" rx="6" fill="#fff"/><path d="M43 8a6 6 0 0 1 6 6V52a6 6 0 0 1-6 6H40V8Z" fill="#D6E8EF"/><path d="M17 26H49" stroke="#0B3442" stroke-width="2.200"/><path d="M23 15v6M23 31v10" stroke="#0B3442" stroke-width="3" stroke-linecap="round"/><rect x="31" y="32" width="9" height="9" rx="1.500" fill="#F4C93B" transform="rotate(7 35 36)"/></svg>';
 var svgNotes='<svg viewBox="0 0 66 66"><rect width="66" height="66" fill="#FFFDF6"/><path d="M0 0H66V17H0Z" fill="#F5BE2E"/><path d="M0 17H66" stroke="#D99E12" stroke-width="1.500" stroke-dasharray="2.200 3"/><path d="M14 29.500l3.500 3.500 6-7M14 45.500h9" fill="none" stroke="#C98A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 30H54M30 46H48" stroke="#C9C4B4" stroke-width="3" stroke-linecap="round"/></svg>';
-var svgStakes='<svg viewBox="0 0 66 66"><rect width="66" height="66" fill="#fff"/><circle cx="33" cy="33" r="18" fill="none" stroke="#D9D7CF" stroke-width="7"/><circle cx="33" cy="33" r="18" fill="none" stroke="#2A5AA0" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="58 100" transform="rotate(-90 33 33)"/></svg>';
 var img=function(s){return '<img src="'+s+'" alt="">';};
-var APPS=[['instagram',img(A+'instagram.jpg')],['tiktok',img(A+'tiktok.jpg')],['youtube',img(A+'youtube.jpg')],['x',img(A+'x.jpg')],
-  ['crux',img(S+'crux-favicon.svg'),'crux'],['coach',img(S+'case-coach-favicon.svg'),'full'],['drive',img(S+'drive-favicon.svg'),'full'],['glossary',img(S+'glossary-favicon.svg'),'full'],
-  ['matrix',img(S+'matrix-favicon.svg'),'full'],['stakes',svgStakes],['fridge',svgFridge],['notes',svgNotes]];
+/* four pages, left to right: widgets, the first page, a second one, and one app that is still waiting */
+var PAGES=[[],['instagram','tiktok','youtube','x','mum','mail','calendar','weather','photos','clock','fridge','notes'],['maps','calculator','book','memos','camera','gym','folder'],['waiting']];
+var PIX={instagram:img(A+'instagram.jpg'),tiktok:img(A+'tiktok.jpg'),youtube:img(A+'youtube.jpg'),x:img(A+'x.jpg'),fridge:svgFridge,notes:svgNotes,moat:img(A+'moat.png')};
+var DOCK=['moat','calls','browser','music'];
+M.PAGES=PAGES;M.pix=function(a,D){return PIX[a]||M.icon(a,D)||'';};
 function wall(){
   var w=440,h=956,o='';
   [[470,15,430,.4,'w1'],[545,19,560,2.300,'w2'],[628,15,480,4.100,'w3'],[706,17,620,.9,'w4'],[794,13,440,3.300,'w5'],[870,9,520,5.200,'w6']].forEach(function(k){
     o+='<path class="'+k[4]+'" d="'+wavePath(w,k[0],k[1],k[2],k[3],h)+'"/>';});
   return '<svg class="wall" viewBox="0 0 440 956" preserveAspectRatio="none" aria-hidden="true"><rect class="w0" width="440" height="956"/><ellipse class="wg" cx="330" cy="40" rx="330" ry="300"/>'+o+'</svg>';
 }
+function one(a,D){var n=a==='instagram'?D.badge:a==='mail'?M.num(D.mail):0,g=D.gone[a];
+  return '<button class="app'+(D.lift===a?' lift':'')+(g?' '+g:'')+'" data-do="app" data-app="'+a+'"><span class="ic">'+M.pix(a,D)+'</span>'+(+String(n).replace(/,/g,'')?'<em'+(a==='mail'?' class="wide"':'')+'>'+n+'</em>':'')+'<small>'+(g==='load'?t('remove.back'):t('apps.'+a)||a)+'</small></button>';}
+M.one=one;
 function home(D){
-  return wall()+'<div class="apps">'+APPS.map(function(a){
-    return '<button class="app'+(a[2]?' '+a[2]:'')+(D.lift===a[0]?' lift':'')+'" data-do="app" data-app="'+a[0]+'"><span class="ic">'+a[1]+'</span>'+(a[0]==='instagram'?'<em>'+D.badge+'</em>':'')+'<small>'+(t('apps.'+a[0])||a[0])+'</small></button>';}).join('')+'</div>'+
-  '<div class="find"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"><circle cx="5" cy="5" r="3.800"/><path d="M8 8l3 3"/></svg>'+t('home.search')+'</div>'+
-  '<div class="dock"><button class="app'+(D.lift==='moat'?' lift':'')+'" data-do="app" data-app="moat" aria-label="'+(t('apps.moat')||'moat')+'"><span class="ic">'+img(A+'moat.png')+'</span></button></div>';
+  return wall()+'<div class="pages">'+PAGES.map(function(p,i){return '<div class="hp" role="group" aria-label="'+t('home.page',{n:i+1,of:PAGES.length})+'"'+(i===D.page?'':' inert')+'>'+(i===0?M.widgets(D):(i===2?M.batteries(D):'')+'<div class="apps'+(i===2?' lo':'')+'">'+p.map(function(a){return one(a,D);}).join('')+'</div>')+'</div>';}).join('')+'</div>'+
+  '<div class="dots" role="group" aria-label="'+t('home.pages')+'">'+PAGES.map(function(p,i){return '<button data-do="page" data-n="'+i+'" aria-label="'+t('home.page',{n:i+1,of:PAGES.length})+'"'+(i===D.page?' aria-current="true"':'')+'><i></i></button>';}).join('')+'</div>'+
+  '<button class="find" data-do="search"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"><circle cx="5" cy="5" r="3.800"/><path d="M8 8l3 3"/></svg>'+t('home.search')+'</button>'+
+  '<div class="dock">'+DOCK.map(function(a){return '<button class="app'+(D.lift===a?' lift':'')+'" data-do="app" data-app="'+a+'" aria-label="'+(t('apps.'+a)||a)+'"><span class="ic">'+M.pix(a,D)+'</span></button>';}).join('')+'</div><button class="done" data-do="settled">'+t('home.done')+'</button>';
 }
+M.wall=wall;
 
 /* ---------- Moat: the ring ---------- */
 function ring(f,open){f=Math.max(0,Math.min(.9999,f));
@@ -57,9 +62,9 @@ function today(D){
 }
 
 /* ---------- block screen, hold ---------- */
-function blocked(D){var a=D.app;return '<div class="mo shield'+(a==='instagram'?'':' bare')+'"><div class="pit"><svg viewBox="0 0 440 140" preserveAspectRatio="none"><path class="b" d="'+wavePath(440,7,3.500,352,1.300,140)+'"/><path class="f" d="'+wavePath(440,9,3.500,440,.2,140)+'"/></svg></div>'+
+function blocked(D){var a=D.app;return '<div class="mo shield"><div class="pit"><svg viewBox="0 0 440 140" preserveAspectRatio="none"><path class="b" d="'+wavePath(440,7,3.500,352,1.300,140)+'"/><path class="f" d="'+wavePath(440,9,3.500,440,.2,140)+'"/></svg></div>'+
   '<div class="sg" '+at(177.500,346,85,72)+'>'+G('case',85,71.600)+'<img src="'+A+a+'.jpg" alt=""></div><h3>'+t('block.name')+'</h3><p>'+t('block.why')+'</p>'+
-  '<button class="cl" data-do="close" data-first>'+t('block.close')+'</button>'+(a==='instagram'?'<button class="ol" data-do="openlite">'+G('drop',13,18.500)+t('block.lite')+'</button>':'')+'<button class="ub" data-do="unblock">'+t('block.unblock')+'</button></div>';}
+  '<button class="cl" data-do="close" data-first>'+t('block.close')+'</button><button class="ol" data-do="openlite">'+G('drop',13,18.500)+t('block.lite')+'</button><button class="ub" data-do="unblock">'+t('block.unblock')+'</button></div>';}
 function hold(){return '<div class="mo under"><div class="sheet"><button class="glass w44" '+at(19,20,137,45)+' data-do="stay">'+t('hold.stay')+'</button><b class="st">'+t('block.name')+'</b><span class="sq">'+G('case',43,36.200)+'</span><button class="cir" data-hold data-first aria-label="'+t('hold.label')+'"><svg class="wt" viewBox="0 0 184 214" width="184" height="214" aria-hidden="true"><path class="w2" d="'+wavePath(184,10,5,150,2.200,214)+'"/><path d="'+wavePath(184,14,5,184,.3,214)+'"/></svg>'+G('tap',41,46.700)+'</button><p aria-hidden="true">'+t('hold.label')+'</p></div></div>';}
 
 /* ---------- lite ---------- */
@@ -102,7 +107,7 @@ function insights(D){var s=D.stopped,r=D.resisted,u=D.unblocks,U=142/Math.max(1,
 
 /* ---------- an app for a moment, and the water ---------- */
 /* four small pictures, drawn; the first is the one in Instagram */
-var ART=['<svg viewBox="0 0 440 440" preserveAspectRatio="xMidYMid slice"><rect width="440" height="440" fill="#F7C9A0"/><rect y="150" width="440" height="290" fill="#EE9A6B"/><circle cx="300" cy="150" r="58" fill="#FFF1D6"/><path d="M0 220C90 150 150 240 240 190S400 170 440 210V440H0Z" fill="#B4573E"/><path d="M0 300C120 230 220 320 440 260V440H0Z" fill="#6E2F33"/></svg>',
+var ART=M.ART=['<svg viewBox="0 0 440 440" preserveAspectRatio="xMidYMid slice"><rect width="440" height="440" fill="#F7C9A0"/><rect y="150" width="440" height="290" fill="#EE9A6B"/><circle cx="300" cy="150" r="58" fill="#FFF1D6"/><path d="M0 220C90 150 150 240 240 190S400 170 440 210V440H0Z" fill="#B4573E"/><path d="M0 300C120 230 220 320 440 260V440H0Z" fill="#6E2F33"/></svg>',
   '<svg viewBox="0 0 440 440" preserveAspectRatio="xMidYMid slice"><rect width="440" height="440" fill="#CFE3EE"/><path d="M0 260L90 150L150 214L250 90L360 230L440 160V440H0Z" fill="#6E93AB"/><path d="M0 330L120 240L220 310L330 236L440 320V440H0Z" fill="#33566B"/><path d="M250 90L286 136L262 146L244 132L222 150L212 137Z" fill="#fff"/></svg>',
   '<svg viewBox="0 0 440 440" preserveAspectRatio="xMidYMid slice"><rect width="440" height="440" fill="#23264A"/><circle cx="120" cy="104" r="34" fill="#F4E3B5"/><path d="M0 440V250H60V200H120V270H170V160H240V240H290V190H350V280H440V440Z" fill="#12132B"/><g fill="#F4C93B"><path d="M80 224h12v14h-12zM190 190h12v14h-12zM212 220h12v14h-12zM312 216h12v14h-12zM190 262h12v14h-12zM30 280h12v14h-12zM372 306h12v14h-12z"/></g></svg>',
   '<svg viewBox="0 0 440 440" preserveAspectRatio="xMidYMid slice"><rect width="440" height="440" fill="#DCEBC9"/><path d="M0 250C100 180 180 280 280 220S400 200 440 230V440H0Z" fill="#7FB069"/><path d="M0 340C130 280 240 360 440 300V440H0Z" fill="#3F7A4B"/><rect x="286" y="150" width="66" height="74" fill="#F6F1E3"/><path d="M276 152L319 112L362 152Z" fill="#B4573E"/></svg>'];
@@ -144,19 +149,7 @@ function litefeed(D){var a=D.lite.app,H=D.lite[a];
   return '<div class="mo lv"><div class="vw'+(H.grey?' gray':'')+'">'+(D.dm&&a==='instagram'&&!H.messages?'<div class="ig dm"><b class="wm">'+t('bell.title')+'</b><ul>'+M.mail()+'</ul>'+nav(a,H,{lite:1,dm:1})+'</div>':FEED[a]({hide:H,lite:1}))+'</div><div class="lb"><button class="x w44" data-do="liteclose" data-first aria-label="'+t('lite.close')+'">'+G('cross',19,19)+'</button><img src="'+A+a+'.jpg" alt=""><button class="r w44" data-do="reload" aria-label="'+t('lite.reload')+'">'+G('again',22,22)+'</button><i class="pg"></i></div>'+
     (H.pause?'<div class="pz"><svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><defs><clipPath id="pzc"><circle cx="100" cy="100" r="100"/></clipPath></defs><circle cx="100" cy="100" r="100" fill="var(--mist)"/><g clip-path="url(#pzc)"><path class="pzw" d="'+wavePath(200,-8,6,200,0,214)+'" fill="var(--water)"/></g><circle cx="100" cy="100" r="60" fill="var(--g)"/></svg>'+G('wind',46,41)+'</div>':'')+'</div>';}
 
-/* ---------- the other apps ---------- */
-/* the few words inside those drawings */
-function words(s){return s.replace(/\{(day|head|term|also|alias)\}/g,function(m,k){return k==='head'?t('own.term').toUpperCase():t('own.'+k);});}
-function linkBtn(c,k){return '<a class="go '+c+'" href="'+c+'.html" aria-label="'+t('own.open')+': '+t('apps.'+k)+'">'+t('own.open')+'</a>';}
-/* a thing from the home's bench, alive: it moves a little by itself and does its trick when you touch it */
-function thing(k,vb,cls,inner){return '<button class="ob '+cls+'" data-do="play-object" aria-label="'+t('apps.'+k)+'"><svg viewBox="'+vb+'" aria-hidden="true">'+inner+'</svg></button>';}
-function crux(){return '<div class="ap cx"><h3>'+t('apps.crux')+'</h3><button class="ob dial" data-do="play-object" aria-label="'+t('apps.crux')+'"><svg class="l" viewBox="0 0 400 400" aria-hidden="true">'+words(BENCH.cruxLight)+'</svg><svg class="d" viewBox="0 0 400 400" aria-hidden="true">'+words(BENCH.cruxDark)+'</svg></button>'+linkBtn('crux','crux')+'</div>';}
-function coach(){return '<div class="ap co"><h3>'+t('apps.coach')+'</h3><button class="ob cl2" data-do="play-object" aria-label="'+t('apps.coach')+'"><svg viewBox="-92 -92 184 184" aria-hidden="true"><circle class="r1" r="88" fill="none" stroke="#D9B15C" stroke-width="1.200" opacity=".35"/><circle class="r2" r="80" fill="none" stroke="#D9B15C" stroke-width="2.400"/>'+BENCH.claire+'</svg></button><p class="qu">'+t('own.ask')+'</p>'+
-  '<svg class="pap" viewBox="0 0 220 130" aria-hidden="true"><rect x="18" y="16" width="190" height="130" rx="3" fill="#E6DFD0" transform="rotate(4 110 80)"/><rect x="10" y="10" width="196" height="140" rx="3" fill="#F4EFE4"/><g fill="#3F6196"><rect x="46" y="66" width="22" height="42"/><rect x="82" y="48" width="22" height="60"/><rect x="118" y="30" width="22" height="78"/></g><rect x="154" y="80" width="22" height="28" fill="#B7893A"/><path d="M34 108H186" stroke="#1D2026" stroke-width="2.500"/></svg>'+linkBtn('case-coach','coach')+'</div>';}
-function drive(){return '<div class="ap ow dr"><h3>'+t('apps.drive')+'</h3>'+thing('drive','-125 -125 250 250','quad',BENCH.drive())+'<p class="ln">'+t('own.drive')+'</p>'+linkBtn('drive','drive')+'</div>';}
-function glossary(D){return '<div class="ap ow gl"><h3>'+t('apps.glossary')+'</h3>'+thing('glossary','0 0 236 290','tall',words(BENCH.glossary()))+'<p class="ln">'+t('own.glossary')+'</p>'+linkBtn('glossary','glossary')+'</div>';}
-function matrix(){return '<div class="ap ow mx"><h3>'+t('apps.matrix')+'</h3>'+thing('matrix','0 0 300 230','wide',BENCH.matrix())+'<p class="ln">'+t('own.matrix')+'</p>'+linkBtn('matrix','matrix')+'</div>';}
-function stakes(){return '<div class="ap ow sk"><h3>'+t('apps.stakes')+'</h3>'+thing('stakes','0 0 100 100','quad',BENCH.stakes())+'<p class="ln">'+t('own.stakes')+'</p></div>';}
+/* ---------- the fridge and the notes; the rest is in apps.js ---------- */
 function fridge(D){var n=D.fridge;return '<div class="ap fr"><svg class="fri" viewBox="0 0 440 956" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fa" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".5" stop-color="#EAF6FB"/><stop offset="1" stop-color="#CFE6EF"/></linearGradient><radialGradient id="fb" cx=".5" cy="0" r="1"><stop stop-color="#FFF6D8"/><stop offset=".45" stop-color="#FFFBEF" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="fc" x2="1" y2="0"><stop stop-color="#C6DEE8"/><stop offset="1" stop-color="#EDF6FA"/></linearGradient><linearGradient id="fm" x2="1"><stop stop-color="#D79A12"/><stop offset=".28" stop-color="#F6CB45"/><stop offset=".75" stop-color="#EBB325"/><stop offset="1" stop-color="#B97F08"/></linearGradient></defs>'+
   '<rect width="440" height="956" fill="#B9D3DE"/>'+
   /* the inside */
@@ -176,12 +169,11 @@ function fridge(D){var n=D.fridge;return '<div class="ap fr"><svg class="fri" vi
 function notes(D){var ck='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D99A00"/><path d="M7 12.500l3.500 3.500 6.500-7.500" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>',un='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.800" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.600"/></svg>';
   var li=function(on,i,text){return '<li'+(on?' class="dn"':'')+'><button class="w44" data-do="tick" data-i="'+i+'" role="checkbox" aria-checked="'+!!on+'" aria-label="'+t('notes.'+(i?'two':'one'))+'">'+(on?ck:un)+'</button><span>'+text+'</span></li>';};
   return '<div class="ap nt"><h3>'+t('notes.title')+'</h3><ul>'+li(D.ticks[0],0,t('notes.one')+(D.ticks[0]?'<small>'+t('notes.done')+'</small>':''))+li(D.ticks[1],1,t('notes.two'))+'</ul></div>';}
-M.note=function(){return '<button class="note" data-do="note"><img src="'+A+'instagram.jpg" alt=""><span><b>'+t('apps.instagram')+'</b>'+t('home.note')+'</span><small>'+t('home.now')+'</small></button>';};
-function notification(D){return home(D)+M.note();}
+M.note=function(a,D,text){return '<button class="note" data-do="note" data-app="'+a+'"><i class="ic">'+M.pix(a,D)+'</i><span><b>'+t('apps.'+a)+'</b>'+M.esc(text)+'</span><small>'+t('home.now')+'</small></button>';};
 
 /* name of a screen: what draws it, and the colour of the status bar on it (w white, k black, '' by theme) */
-M.SCREENS={home:[home,'w'],notification:[notification,'w'],water:[water,'k'],blocked:[blocked,'w'],today:[today,''],hold:[hold,''],lite:[lite,''],liteapps:[liteapps,''],litefeed:[litefeed,''],feed:[feed,'k'],insights:[insights,''],
-  fridge:[fridge,'k'],notes:[notes,''],crux:[crux,''],coach:[coach,'w'],drive:[drive,''],glossary:[glossary,''],matrix:[matrix,''],stakes:[stakes,'']};
+M.SCREENS={home:[home,'w'],water:[water,'k'],blocked:[blocked,'w'],today:[today,''],hold:[hold,''],lite:[lite,''],liteapps:[liteapps,''],litefeed:[litefeed,''],feed:[feed,'k'],insights:[insights,''],
+  fridge:[fridge,'k'],notes:[notes,'']};
 M.ring=ring;
-M.body=function(el){el.innerHTML='<div class="body"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i><div class="glassy"><div class="scr">'+status()+'<i class="isl"></i></div><i class="sheen"></i></div><button class="hb" data-do="home" aria-label="'+t('home.bar')+'"><i></i></button></div>';};
+M.body=function(el){el.innerHTML='<div class="body"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><div class="glassy"><div class="scr">'+status()+'<i class="isl"></i></div><i class="sheen"></i></div><button class="hb" data-do="home" aria-label="'+t('home.bar')+'"><i></i></button><button class="k k4" data-do="lock" aria-label="'+t('off.button')+'"></button></div>';};
 })();

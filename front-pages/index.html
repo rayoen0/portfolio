@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three more front pages, Rayane El Metni</title><meta name="description" content="Three more front pages by Rayane El Metni. The things in them open the apps.">
+<link rel="icon" href="../home-favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@500;600&family=Six+Caps&family=Familjen+Grotesk:wght@500;600&display=swap">
+<style>
+@font-face{font-family:Crickx;src:url(letters/PubliFluorDroiteOuverte.otf);font-display:swap}
+*{margin:0;box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:#14110f;font:500 18px/1.45 "Familjen Grotesk",sans-serif}
+a{color:inherit}.skip{position:absolute;left:12px;top:-80px;z-index:9;background:#14110f;color:#fff;padding:12px 16px}.skip:focus{top:12px}
+:focus-visible{outline:3px solid #14110f;outline-offset:4px}
+header{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 40px;padding:18px 32px 26px}
+header .back{display:flex;align-items:center;min-height:44px;width:100%;text-underline-offset:3px}header .back:hover{text-decoration-thickness:3px}
+h1{font:600 46px/1.05 "Familjen Grotesk",sans-serif;letter-spacing:-.03em}header p{max-width:42ch}
+main{display:grid;grid-template-columns:1fr 1fr;gap:26px 10px;padding:0 10px}
+header button{position:absolute;right:24px;top:14px}.p{display:block;text-decoration:none}.p.sea{grid-column:1/-1}
+.pic{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;background:#0b3542}.sea .pic{aspect-ratio:16/8.4}.sentence .pic{background:#ff4a1f}.line-up .pic{background:#1b1f1a}
+.pic video,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.pic video{opacity:0}.pic video.on{opacity:1}
+/* each name in the letters of its own page */
+.p h2{display:flex;align-items:center;height:64px;padding:0 22px;font-weight:400}.p h2 span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}.p:hover h2 span,.p:focus-visible h2 span{text-decoration-thickness:4px}
+.sea h2{font:500 44px/1 "Libre Caslon Condensed",serif}.sentence h2{font:400 34px/1 Crickx,sans-serif;padding-top:6px}.line-up h2{font:400 58px/1 "Six Caps",sans-serif;letter-spacing:.02em;padding-top:6px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 32px 26px;font-size:16px}
+button{width:48px;height:48px;border:0;background:none;color:inherit;display:grid;place-items:center;position:relative;cursor:pointer;flex:none}
+button:before{content:"";position:absolute;width:28px;height:28px;border:1.5px solid;border-radius:50%}button:after{content:"";width:8px;height:10px;border:solid;border-width:0 2.5px}button.off:after{width:0;height:0;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;margin-left:2px}
+@media (max-width:699px){header{padding:6px 18px 20px}h1{font-size:36px}main{grid-template-columns:1fr;gap:16px;padding:0 8px}.p.sea{grid-column:auto}.pic,.sea .pic{aspect-ratio:1/1.12}.p h2{height:54px;padding-left:10px}.sea h2{font-size:36px}.sentence h2{font-size:29px;padding-top:4px}.line-up h2{font-size:48px}.sea .pic>*{object-position:50% 78%}.sentence .pic>*{object-position:50% 22%}.line-up .pic>*{object-position:50% 86%}footer{padding:10px 18px 22px}}
+</style></head>
+<body><a class="skip" href="#pages">Skip to the pages</a>
+<header><a class="back" href="../index.html"></a><h1></h1><p></p><button type="button"></button></header>
+<main id="pages" tabindex="-1">
+<a class="p sea" href="sea.html" data-p="sea"><span class="pic"></span><h2><span></span></h2></a>
+<a class="p sentence" href="sentence.html" data-p="sentence"><span class="pic"></span><h2><span></span></h2></a>
+<a class="p line-up" href="line-up.html" data-p="line-up"><span class="pic"></span><h2><span></span></h2></a>
+</main>
+<footer><span id="letters"></span></footer>
+<script src="words.js"></script>
+<script>
+(function(){const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion: reduce)'),btn=$('button'),small=innerWidth<700?'phone':'computer'; let want=!calm.matches;
+ $('.back').textContent=WORDS.back; $('h1').textContent=WORDS.index.title; $('header p').textContent=WORDS.index.text; $('#letters').textContent=WORDS.letters;
+ const cards=[...document.querySelectorAll('.p')].map(a=>{const n=a.dataset.p; a.querySelector('h2 span').textContent=WORDS.pages[n]; const i=new Image(); i.alt=''; i.src='media/'+n+'-'+small+'.jpg'; const v=document.createElement('video'); v.muted=v.loop=v.playsInline=true; v.setAttribute('playsinline',''); v.preload='none'; v.tabIndex=-1; v.setAttribute('aria-hidden','true'); v.dataset.src='media/'+n+'-'+small+'.mp4'; v.onplaying=()=>v.classList.add('on'); a.querySelector('.pic').append(i,v); return {a,v,near:false};});
+ const run=()=>{for(const c of cards){if(want&&c.near&&!document.hidden){if(!c.v.src)c.v.src=c.v.dataset.src; const p=c.v.play(); if(p)p.catch(()=>{});} else c.v.pause();} btn.classList.toggle('off',!want); btn.setAttribute('aria-label',want?WORDS.pause:WORDS.play);};
+ const o=new IntersectionObserver(es=>{es.forEach(e=>cards.find(c=>c.a===e.target).near=e.isIntersecting);run();},{threshold:.15}); cards.forEach(c=>o.observe(c.a));
+ btn.onclick=()=>{want=!want;run();}; document.addEventListener('visibilitychange',run); calm.addEventListener('change',e=>{want=!e.matches;run();}); run();})();
+</script>
+</body></html>

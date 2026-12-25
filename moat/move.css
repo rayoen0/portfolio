@@ -47,29 +47,7 @@
   .pz .pzw{animation:breathe 5s linear both}@keyframes breathe{from{transform:translateY(208px)}to{transform:none}}
   .app .ic{transition:transform .3s cubic-bezier(.34,1.45,.5,1),box-shadow .3s}
   .phone button:active{opacity:.82}.phone .app:active{opacity:1}.phone .app:active .ic{filter:brightness(.8)}.phone .cir:active,.phone .hb:active,.phone .tile:active{opacity:1}
-
-  /* the things from the bench */
-  .cx .dial:active,.ob:active{opacity:1!important}
-  .needle-idle{animation:idle 1.7s ease-in-out -.85s infinite alternate}@keyframes idle{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-  .awake .needle{animation:selftest 1.9s cubic-bezier(.22,.61,.36,1)}@keyframes selftest{0%{transform:rotate(62.7deg)}18%{transform:rotate(-142.5deg)}55%{transform:rotate(142.5deg)}100%{transform:rotate(62.7deg)}}
-  .awake .val{animation:draw 1s cubic-bezier(.2,.7,.2,1) .2s both}@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:28}}
-  .awake .sew{animation:sew 1.8s cubic-bezier(.22,.61,.36,1) .35s both}@keyframes sew{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-  .awake .tb{animation:flutter .46s cubic-bezier(.23,1,.32,1) calc(var(--ti)*55ms) both}@keyframes flutter{40%{translate:6px 0}}
-  .awake .wash{animation:mark 2.4s cubic-bezier(.16,1,.3,1)}@keyframes mark{0%{opacity:0}10%,55%{opacity:1}100%{opacity:0}}
-  .mdot{animation:float 6.5s ease-in-out calc(var(--d)*-1s) infinite}@keyframes float{0%,100%{transform:none}33%{transform:translate(1.6px,-2.4px)}66%{transform:translate(-1.4px,1.2px)}}
-  .scored,.arrow,.dim-others{transition:transform .7s cubic-bezier(.2,.7,.2,1),stroke .12s,opacity .3s}.scored .solid,.scored .hollow{transition:opacity .3s .5s}
-  .awake .short{transition:stroke-dashoffset .5s ease-out 1s}
-  .awake .arc{animation:rundown 1.9s cubic-bezier(.45,0,.55,1) both}@keyframes rundown{0%{stroke-dashoffset:42}25%{stroke-dashoffset:0}85%,100%{stroke-dashoffset:96}}
-  .disc{transition:transform .3s cubic-bezier(.34,1.45,.5,1) 0s,opacity .2s}.awake .disc{transition-delay:1.75s}
-  .f-body{animation:breath 5.7s ease-in-out infinite}@keyframes breath{50%{transform:translateY(1.2px)}}
-  .f-head{transform-box:fill-box;transform-origin:50% 92%;animation:nod 3.7s ease-in-out -1.85s infinite alternate}@keyframes nod{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
-  .cl2 .f-lid{animation:blink 4.6s infinite}@keyframes blink{0%,93.5%,99%,100%{transform:scaleY(.16)}96%{transform:scaleY(1)}}
-  .f-mouth{transform-box:fill-box;transform-origin:50% 50%}.awake .f-mouth{animation:talk .9s steps(1) infinite}@keyframes talk{0%{transform:scaleY(1)}15%{transform:scaleY(3.2)}30%{transform:scaleY(1.6)}45%{transform:scaleY(3.8)}60%{transform:scaleY(1)}75%{transform:scaleY(2.6)}}
 }
-.needle{transform:rotate(62.7deg)}.val{stroke-dasharray:100;stroke-dashoffset:28}.sew{stroke-dasharray:100}.wash{opacity:0}
-.tb{transition:transform .26s cubic-bezier(.16,1,.3,1)}.tb path{transition:fill .26s}.tb.on{transform:translateX(7px)}.tb.on path{fill:#72258E}
-.scored .solid{opacity:0}.awake .scored{transform:translate(168px,-150px)}.awake .scored .hollow{opacity:0}.awake .scored .solid{opacity:1}.short{stroke-dasharray:100;stroke-dashoffset:100}.awake .short{stroke-dashoffset:0}.awake .dim-others{opacity:.35}
-.arc{stroke-dasharray:100;stroke-dashoffset:42}.disc{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.4);opacity:0}.awake .disc{transform:none;opacity:1}
 
 /* the guide, standing still: a ring round the one thing that can be used next */
 .phone .hint{outline:3px solid var(--acc);outline-offset:4px}.phone .ic.hint{outline-color:#fff}.phone .hb.hint{outline-color:currentColor;outline-offset:-2px;border-radius:15px}.phone .shield .hint{outline-color:#E2EDF4}

@@ -17,6 +17,7 @@ window.COPY = {
       linkedin: "https://www.linkedin.com/in/rayane-el-metni/"  /* from his CV of 20 Sep 2026 */
     },
     linkedin: "LinkedIn",
+    more: "More designs",
     title: "Rayane El Metni",
     description: "Rayane El Metni: seven apps, designed and built by hand.",
     mail: "Write to me",

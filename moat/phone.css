@@ -37,15 +37,12 @@
 .app .ic{position:relative;width:67px;height:67px;border-radius:15.500px;overflow:hidden;display:block;box-shadow:0 1px 5px rgba(3,24,33,.22)}
 .app .ic>*{position:absolute;inset:0;width:100%;height:100%;display:block}
 .app .ic:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .6px rgba(0,0,0,.14)}
-.app.crux .ic{background:#F4EFE6}.app.crux .ic>*{inset:9px;width:49px;height:49px}
-.app.full .ic>*{inset:-1px;width:69px;height:69px}
-@media (prefers-color-scheme:dark){.app.crux .ic{background:#14110D}}
 .app small{font:500 13px/16px var(--sys);margin-top:6px;letter-spacing:0;text-shadow:0 1px 3px rgba(3,24,33,.45)}
 .app em{position:absolute;right:7px;top:-8px;min-width:25px;height:25px;border-radius:13px;background:#FF3B30;color:#fff;font:500 15.500px/25px var(--sys);text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .app.lift .ic{transform:translateY(-9px) scale(1.090);box-shadow:0 16px 22px -7px rgba(3,24,33,.6),0 3px 7px rgba(3,24,33,.25)}
 .app.lift em{top:-20px;right:3px}
 .find{position:absolute;left:180px;top:806px;width:80px;height:30px;border-radius:15px;background:rgba(255,255,255,.3);color:#fff;font:600 13px/30px var(--sys);display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:inset 0 0 0 .7px rgba(255,255,255,.35);background:rgba(11,74,96,.62)}
-.dock{position:absolute;left:14px;right:14px;bottom:14px;height:98px;border-radius:48px;background:rgba(255,255,255,.34);box-shadow:inset 0 0 0 .8px rgba(255,255,255,.45);display:grid;place-items:center}
+.dock{position:absolute;left:14px;right:14px;bottom:14px;height:98px;border-radius:48px;background:rgba(255,255,255,.34);box-shadow:inset 0 0 0 .8px rgba(255,255,255,.45);display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px;place-items:center}
 @media (prefers-color-scheme:dark){.dock{background:rgba(226,237,244,.16);box-shadow:inset 0 0 0 .8px rgba(255,255,255,.18)}.find{background:rgba(8,20,29,.6)}}
 .note{position:absolute!important;left:11px;top:66px;width:418px;height:78px;border-radius:25px;background:rgba(246,251,253,.96);color:#0B1C24;box-shadow:0 14px 34px -8px rgba(3,24,33,.5);display:flex!important;align-items:center;gap:12px;padding:0 15px 0 14px;font:400 15px/19px var(--sys)}
 .note img{width:42px;height:42px;border-radius:9.500px;flex:none}.note span{flex:1;margin-right:-14px}.note b{display:block;font-weight:600}.note small{align-self:flex-start;margin-top:14px;font:400 13px/16px var(--sys);color:#5C6E76;margin-left:-30px}
@@ -115,25 +112,18 @@
 .flood .bk{fill:#7CD0E6;opacity:.55}.f1{stop-color:#2FB2D8;stop-opacity:.9}.f2{stop-color:#1C9CC4;stop-opacity:.95}.f3{stop-color:#0B4A60;stop-opacity:1}
 @media (prefers-color-scheme:dark){.f1{stop-color:#5E9BC4;stop-opacity:.92}.f2{stop-color:#24668F;stop-opacity:.96}.f3{stop-color:#0F2A3C}.flood .bk{fill:#5E9BC4}}
 [data-state=water] .hb{color:#fff!important}.phone .flood{overflow:visible}
-/* the other apps */
+/* the fridge, the notes; the rest is in apps.css */
 .ap h3{position:absolute;left:0;width:440px;top:92px;margin:0;text-align:center;font:700 25px/32px var(--sys)}
-.go{position:absolute;left:120px;width:200px;height:54px;top:846px;border-radius:14px;text-align:center;font:600 17px/54px var(--sys);text-decoration:none}
-.cx{background:#F4EFE6;color:#211C15}.cx .dial{position:absolute!important;left:18px;top:236px;width:404px;height:404px;border-radius:50%}.dial svg{display:block;width:100%;height:100%}.dial .d{display:none}.go.crux{background:#211C15;color:#F4EFE6}
-@media (prefers-color-scheme:dark){.cx{background:#14110D;color:#F4EEE4}.dial .l{display:none}.dial .d{display:block}.go.crux{background:#F4EEE4;color:#14110D}}
-.co{background:#0C0E12;color:#E9ECEF}.cl2{position:absolute!important;left:60px;top:158px;width:320px;height:320px;border-radius:50%}.cl2 svg{display:block;width:100%;height:100%;overflow:visible}.qu{position:absolute;left:50px;width:340px;top:500px;margin:0;text-align:center;font:600 27px/34px var(--sys);letter-spacing:-.02em}.pap{position:absolute;left:100px;top:622px;width:240px;height:142px;border-radius:0}.go.case-coach{background:#D9B15C;color:#14110A}
-.scr[data-ink=w] .go{outline-color:#fff}
 .fri{position:absolute;inset:0;width:440px;height:956px}.fr h3{top:auto;top:862px;font-size:19px;line-height:24px;font-weight:600;color:#0B3442}.chk{position:absolute;left:0;width:440px;top:888px;margin:0;text-align:center;font:400 16px/22px var(--sys);color:#24505F}
 .nt{background:#FFFCF2;color:#2A2617}.nt h3{left:26px;top:104px;text-align:left;font-size:32px;line-height:40px}.nt ul{list-style:none;margin:0;padding:0;position:absolute;left:26px;top:170px;width:388px}.nt li{display:flex;gap:14px;font:400 19px/26px var(--sys);padding:13px 0}.nt li button{position:relative;flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%}.nt li svg{display:block}.nt li.dn{color:#6F6750}.nt li.dn span{text-decoration:line-through;text-decoration-thickness:1.500px}.nt li small{display:inline-block;width:100%;font:400 16px/24px var(--sys);text-decoration:none;color:#8A5F00}
 @media (prefers-color-scheme:dark){.nt{background:#17150E;color:#F3EEDD}.nt li.dn{color:#A79F86}.nt li small{color:#E5B23A}}
-.cl2 .f-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.16)}
 
 /* ---------- places a finger can hit: at least 44 px at 390 wide, 66 points of this screen ---------- */
 .w44{overflow:visible}
 .w44:before,.cl:before,.ol:before,.ub:before,.tab:before,.hb:before{content:"";position:absolute;inset:-11px}
 .op.w44:before,.sheet .glass.w44:before{inset:-11px 0}.play.w44:before{inset:0}.nt .w44:before{inset:-21px}
 .cl:before{inset:-18px 0 0}.ol:before,.ub:before{inset:-9px 0 -15px}.tab:before{inset:-18px 0 0}.hb:before{inset:0 0 -36px}
-.ub{position:relative}.shield .ub{position:absolute!important}.shield.bare .ub{left:167px}
-.go:before{content:"";position:absolute;inset:-7px 0}
+.ub{position:relative}.shield .ub{position:absolute!important}
 
 /* ---------- an app for a moment, open for five minutes, or in Lite ---------- */
 .ig{overflow:hidden}.ig .pic{overflow:hidden;background:#E1E8EB}.ig .pic svg{position:absolute;inset:0}
@@ -157,17 +147,6 @@
 .pg{pointer-events:none;left:0;bottom:0;width:440px;height:2.500px;background:var(--water);transform:scaleX(0);transform-origin:0 50%}
 .vw{left:0;top:112px;width:440px;height:844px;overflow:hidden}.vw .ig{top:-58px!important;bottom:auto!important;height:902px!important}.vw.gray{filter:grayscale(1)}
 .pz{left:0;top:112px;width:440px;height:844px;background:var(--g);display:grid;place-items:center;transition:opacity .3s}.pz>*{grid-area:1/1}.pz .gl{color:var(--water)}.pz.gone{opacity:0}
-
-/* ---------- the other apps, as they lie on the home's bench ---------- */
-.ob{position:absolute!important;display:block;-webkit-tap-highlight-color:transparent}.ob svg{display:block;width:100%;height:100%;overflow:visible}
-.ob.quad{left:38px;top:236px;width:364px;height:364px;border-radius:24px}.ob.tall{left:69px;top:206px;width:302px;height:371px;filter:drop-shadow(0 16px 24px rgba(30,20,36,.2))}.ob.wide{left:28px;top:260px;width:384px;height:294px;border-radius:10px}
-.ln{position:absolute;left:50px;top:660px;width:340px;margin:0;text-align:center;font:500 20px/27px var(--sys);letter-spacing:-.01em;text-wrap:balance}
-.ow{--dr-bg:#fff;--dr-ink:#0C0C0C;--dr-line:#E6E6E6;--dr-tick:#6B6B6B;--dr-red:#E10600;--mx-surface:#FCFCFB;--mx-grid:#E1E0D9;--mx-axis:#C3C2B7;--mx-ink:#0B0B0B;--mx-muted:#898781;--mx-1:#2A78D6;--mx-2:#EB6834;--mx-3:#1BAF7A;--mx-4:#EDA100;--mx-5:#E87BA4;--mx-6:#4A3AA7;--st-surface:#fff;--st-track:#D9D5CB;--st-active:#2A5AA0;--st-verified:#27704F}
-.dr{background:#F5F4F1;color:#0C0C0C}.gl.ap{background:#EFE7F3;color:#1E1424}.mx{background:#EFEFEB;color:#0B0B0B}.sk{background:#F6F4EF;color:#1D1F24}
-.go.drive{background:#C80500;color:#fff}.go.glossary{background:#72258E;color:#fff}.go.matrix{background:#1F62B4;color:#fff}
-.dr .quad{border-radius:50%}
-@media (prefers-color-scheme:dark){.ow{--dr-bg:#151515;--dr-ink:#EEECE7;--dr-line:#2A2A2A;--dr-tick:#928E87;--mx-surface:#1A1A19;--mx-grid:#2C2C2A;--mx-axis:#383835;--mx-ink:#fff;--mx-1:#3987E5;--mx-2:#D95926;--mx-3:#199E70;--mx-4:#C98500;--mx-5:#D55181;--mx-6:#9085E9;--st-surface:#1D2025;--st-track:#33373E;--st-active:#7BA6E6;--st-verified:#6FC79C}
-  .dr{background:#0C0C0C;color:#EEECE7}.gl.ap{background:#1B1320;color:#F1EAF5}.mx{background:#111110;color:#fff}.sk{background:#14161A;color:#ECEAE4}}
 
 /* open for five minutes: the colour is gone */
 .dull{position:absolute;inset:0;filter:grayscale(1) contrast(.86) brightness(1.06)}.tl.low{top:112px}
